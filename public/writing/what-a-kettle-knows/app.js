@@ -161,10 +161,10 @@ function svg(w, h, body, label) { return `<svg viewBox="0 0 ${w} ${h}" role="img
 
 /* ------------------------------------------------------------------ cold open */
 const GUESS = {
-  vacuum: ["You said: a vacuum cleaner", "Hold that thought. You're not the only one who heard a vacuum cleaner in this recording, and later we'll meet a model that did too."],
-  tea: ["You said: someone making tea", "Very close. This is the first half of making tea: the kettle, from the moment it's switched on to the moment it switches itself off."],
-  rain: ["You said: rain on a window", "Fair enough. A rolling boil and rain both hiss, because both are thousands of tiny impacts at once. The clicks at the start and the end give the kettle away."],
-  coffee: ["You said: a coffee machine", "Good instinct: a kitchen machine heating water. Later you'll meet a model that made exactly the same guess."],
+  vacuum: ["You guessed a vacuum cleaner", "Hold that thought. You're not the only one who heard a vacuum cleaner in this recording, and later we'll meet a model that did too."],
+  tea: ["You guessed someone making tea", "Very close. This is the first half of making tea, the kettle, from the moment it's switched on to the moment it switches itself off."],
+  rain: ["You guessed rain on a window", "Fair enough. A rolling boil and rain both hiss, because both are thousands of tiny impacts at once. The clicks at the start and the end give the kettle away."],
+  coffee: ["You guessed a coffee machine", "Good instinct, since it's a kitchen machine heating water. Later you'll meet a model that made exactly the same guess."],
 };
 let heardMax = 0;
 function buildBlind() {
@@ -651,9 +651,9 @@ async function buildPatches() {
 }
 const CODE_COLORS = ["#d03a2f", "#2563a8", "#e0821c", "#3b6ea5", "#7a5aa6", "#b5523b", "#4f8a5b", "#c49a3c", "#5f7f9e", "#8c4f6f", "#6b6b3a", "#38707a"];
 const PATCH_NOTES = {
-  whole: "The kettle's first 24 seconds as a spectrogram: the click, the heating rumble, and the start of the boil.",
+  whole: "The kettle's first 24 seconds as a spectrogram, with the click, the heating rumble and the start of the boil.",
   cut: "Cut into a grid. Each square gets flattened into a list of numbers and becomes one token, like a word in a sentence.",
-  hide: "Now hide three quarters of them. Training is a guessing game about the hidden squares. Pick what the model has to guess:",
+  hide: "Now hide three quarters of them. Most of these models learn by guessing what was under the hidden squares.",
   redraw: "Dasheng redraws each hidden patch from the ones it can see. Here they're filled with a blurred copy of the real patch, which is roughly what an early, half-trained model manages.",
   code: "BEATs only has to name each hidden patch: which entry in a codebook it is. Patches that look alike share a code, shown by colour and number.",
   teacher: "EAT has to match a teacher: a slowly updated copy of itself that sees every patch. Its target is the teacher's summary of each patch (shown as a single colour) and of the whole clip (the bar underneath).",
@@ -854,10 +854,10 @@ const REAL_NOTES = {
   USAD: "USAD also draws the heating flowing into the boil, packs pouring tightly at one edge, and spreads the spoon sounds along the top.",
 };
 const SELF_NOTES = {
-  spectrogram: "Blocks that follow the sound: one while the boil is loudest, another once the roar dulls and the kettle switches off.",
-  EAT: "A grid, not blocks: frames that sit at the same spot in their ten-second window look alike, whatever is playing.",
+  spectrogram: "Blocks that follow the sound, one while the boil is loudest and another once the roar dulls and the kettle switches off.",
+  EAT: "A grid, not blocks. Moments that sit at the same spot in their ten-second chunk look alike, whatever is playing.",
   Dasheng: "The same grid, fainter, with diagonal stripes every ten seconds for the same reason.",
-  USAD: "Big blocks every thirty seconds, the size of the windows USAD was fed. Inside each block the effect is weak.",
+  USAD: "Big blocks every thirty seconds, the size of the chunks USAD was fed. Inside each block the effect is weak.",
 };
 async function buildReal() {
   RM.d = await json("real_models");
