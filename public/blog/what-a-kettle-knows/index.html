@@ -238,6 +238,7 @@
 <section class="col">
   <p>On a clean recording like this, matching the raw waveform works almost perfectly, because each bounce lines up with the first one and makes a sharp peak.</p>
   <p>So I ran the same test with each model over 100 short recordings of a sound repeating, tuning on the first 50 and scoring on the last 50. It was a wipeout. Waveform matching scored 0.94 (where 1 is perfect), and no model got above 0.14, barely better than guessing. Size didn't help either. The 90-million-parameter models did no better than one about a hundred times smaller. For a while I took this to mean the models simply couldn't count. It turns out the way I was counting was a big part of the problem.</p>
+  <h2>Peaks, dips and page numbers</h2>
   <p>To see why, here's a small re-creation, with a mug tapped six times over our kettle boiling.</p>
 </section>
 
@@ -285,7 +286,9 @@
   <p>Testing one properly needs something much longer than a two-minute kettle. SINS is a public dataset recorded continuously for a week in one person's home, with everyday activities like cooking, washing up and vacuuming labelled as they happen.<sup><a href="#fn7" id="r7">7</a></sup> From those labels I built 298 questions, such as whether the vacuum was on at a given moment, since when, for how long, and how many times, and paired each with ten minutes of audio.</p>
   <p>Then I gave them to Audio Flamingo 3, NVIDIA's open audio-language model. It mostly answered "none". Overall it got 19% of the questions right, fewer than the 26% you'd get by ignoring the audio and always giving the most common answer. Some of that is down to my prompt and scoring, and I didn't test the biggest commercial models, but a recent long-audio benchmark, <a href="https://arxiv.org/abs/2609.01542">TAG-Bench</a>, found the same weakness. When a sound repeats, even the best model it tested got the count right only 13% of the time.</p>
   <p><a href="https://huggingface.co/blog/thinkingmachines-inkling">Inkling</a>, Thinking Machines Lab's open model from July, told a similar story (I mostly tested its smaller sibling, Inkling-Small). It's very good with voices, and can tell not just what someone said but how they felt saying it. Home sounds were a different story. Asked which of fifteen everyday sounds were in a clip, it scored 0.43 out of 1, well behind the 0.62 of a small model trained on AudioSet labels, and whenever I asked how many times a sound happened, or which came first, it was at chance.</p>
-  <p>Why would a model that can hear how someone feels miss a vacuum cleaner? Mostly because of what it was trained, and rewarded, on. Speech comes with enormous amounts of matching text, so a model can be trained and graded on turning talking into words at huge scale. Everyday sounds rarely get more than a one-line caption ("a kettle boiling"), and almost never a note of when each one started and stopped. Their mistakes give the training away, too. Run <a href="https://github.com/openai/whisper">Whisper</a> over an hour of an empty home and it fills most of it with invented subtitles, like "Thank you very much for watching this video".<sup><a href="#fn8" id="r8">8</a></sup></p>
+  <p>Why would a model that can hear how someone feels miss a vacuum cleaner? Mostly because of what it was trained, and rewarded, on. Speech comes with enormous amounts of matching text, so a model can be trained and graded on turning talking into words at huge scale. Everyday sounds rarely get more than a one-line caption ("a kettle boiling"), and almost never a note of when each one started and stopped.</p>
+  <p>Their mistakes give the training away, too. Run <a href="https://github.com/openai/whisper">Whisper</a> over an hour of an empty home and it fills most of it with invented subtitles, over and over.<sup><a href="#fn8" id="r8">8</a></sup></p>
+  <blockquote>Thank you very much for watching this video and I will see you in much for watching.</blockquote>
   <p>The sound isn't lost, though. Whisper, trained only on speech, <a href="https://arxiv.org/abs/2307.03183">carries plenty of information about background sounds</a>, and <a href="https://arxiv.org/abs/2609.05871">Where Does the Sound Go?</a> traced sound through audio-language models layer by layer and found non-speech details still there near the very end, even when the answers about them were close to chance. The models heard it; nothing in their training asked them to keep time, which is the same pattern we saw with counting.</p>
   
 <h2>Keeping a diary</h2>
@@ -310,6 +313,7 @@
 </figure>
 
 <section class="col">
+  <h2>A week in one home</h2>
   <p>Now for the real test, with the same week of home audio and the same 298 questions that Audio Flamingo struggled with. This time the diary was written by a model built on <a href="https://github.com/microsoft/unilm/tree/master/beats">BEATs</a>, another general model like EAT and one of the best in my tests at picking out kitchen sounds, fine-tuned to recognise that home's activities (cooking, washing up, vacuuming and so on). Every question was then answered from the diary alone.</p>
 </section>
 

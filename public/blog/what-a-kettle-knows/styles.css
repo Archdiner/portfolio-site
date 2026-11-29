@@ -243,7 +243,7 @@ td.best{color:var(--teal);font-weight:600}
   .plan{grid-template-columns:1fr}
   .plan-arrow{padding:0;transform:rotate(90deg);justify-self:start;margin-left:8px}
 }
-blockquote{margin:0 0 1.05em;padding:4px 0 4px 18px;border-left:3px solid var(--blood);font-style:italic;color:var(--ink)}
+blockquote{margin:0 0 1.05em;padding:4px 0 4px 18px;border-left:3px solid #d6d6d6;font-style:italic;color:var(--ink)}
 
 /* v0.7 widgets */
 .plan-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;height:40px}
@@ -394,3 +394,5 @@ h1{font-weight:600;letter-spacing:-.03em}
 .sign{font-style:normal}
 ::selection{background:#cfe0f5;color:#111}
 .progress{background:var(--ink)}
+
+sup{line-height:0}
