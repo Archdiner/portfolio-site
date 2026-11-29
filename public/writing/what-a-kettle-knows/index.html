@@ -9,11 +9,12 @@
 <meta name="description" content="I tried to teach a computer to listen to a kitchen the way we do.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
+<nav class="toc" id="toc" aria-label="Contents"></nav>
 
 <header class="masthead">
   <a class="wordmark" href="/">Asad Rizvi</a>
@@ -30,7 +31,7 @@
 
 <!-- ======================================================= COLD OPEN -->
 <section class="col">
-  <p>Before you read on, put on headphones if you have them and press play. Just listen and make a guess, it'll be fun. (Fair warning, it gets fairly loud around the ten-second mark.)</p>
+  <p>Before you read on, put on headphones if you have them and press play. Listen and make a guess. (Fair warning, it gets loud around the ten-second mark.)</p>
 </section>
 
 <figure class="wide">
@@ -62,11 +63,11 @@
 
 <section class="col">
   <h2>How did you know?</h2>
-  <p>Someone flicks the kettle on about three seconds in. It rumbles, builds gradually to a roar, boils for about a minute and a half and clicks itself off at 1:39. Most people work out roughly what it is within a few seconds, and that's remarkable. Nothing in the sound tells you the word "kettle", and there was no picture. All that reached you was air pushing on your eardrums for a couple of minutes, and you turned that into a household appliance boiling water.</p>
-  <p>You also picked up a lot more than its name. Without much effort, you probably noticed that it started with a click, that the noise grew for a while before settling into a steady roar, and that it stopped by itself with another click. If I asked you how long it boiled, you could give me a rough answer, and if I asked whether anyone poured the water afterwards, you'd say no.</p>
-  <p>Recognising what a sound is and keeping track of what happened, and for how long, are really two different skills. People do both without thinking. Computers have become quite good at the first, and the second turns out to be much harder.</p>
-  <p>Give one of today's big audio-language models ten minutes of audio from someone's home, ask how long the vacuum was running, and in my tests its favourite answer was "none".</p>
-  <p>This is my first real project in audio, and it started with chai. I grew up in a Pakistani household, so I've heard a kettle boil more times than I can count, and I got curious about what a computer would make of that sound, and why the second skill is so much harder for it than the first. We'll follow this one kettle the whole way through, and every model in the post handles it in roughly the same five steps.</p>
+  <p>Someone switches the kettle on about three seconds in. It rumbles, gets louder, boils for about a minute and a half and switches itself off at 1:39. Most people guess roughly what it is within a few seconds. Nothing in the recording says "kettle", and there's no video. You got a couple of minutes of air pressure on your eardrums and turned it into an appliance boiling water.</p>
+  <p>You probably noticed more than the name, too. It started with a click, got louder for a while, settled into a steady roar and stopped with another click. If I asked how long it boiled, you could give me a rough number. If I asked whether anyone poured the water afterwards, you'd say no.</p>
+  <p>Knowing what a sound is and keeping track of what happened over time are two separate skills. People do both without thinking. Computers have got fairly good at the first and are still bad at the second.</p>
+  <p>Give a large audio-language model ten minutes of audio from someone's home and ask how long the vacuum was running. In my tests, the most common answer was "none".</p>
+  <p>I picked a kettle because I drink a lot of chai. I grew up in a Pakistani household and have heard this sound more times than I can count, so I wanted to know what a computer would make of it. This is also my first real project in audio. We'll follow this one recording through the whole post, and every model in it handles the recording in roughly the same five steps.</p>
 </section>
 
 <figure class="wide">
@@ -96,7 +97,7 @@
 
 <section class="col">
   <h2>1.76 million numbers</h2>
-  <p>Start with what a computer actually receives. A microphone measures how hard the air is pushing on it, over and over again. This recording took that measurement 16,000 times every second (we say it was recorded at a <em>sample rate</em> of 16 kHz), so the whole 1:50 clip is a list of about 1.76 million individual measurements. Drag the slider to zoom in.</p>
+  <p>A microphone measures air pressure, many times a second. This recording took 16,000 measurements every second (a <em>sample rate</em> of 16 kHz), so the 1:50 clip is a list of about 1.76 million numbers. Drag the slider to zoom in.</p>
 </section>
 
 <figure class="wide">
@@ -114,10 +115,10 @@
 </figure>
 
 <section class="col">
-  <p>From far away you can see the rough shape of the event. Zoom into the boil and it turns quite fuzzy, and if you keep going you reach the individual measurements themselves, each one a dot swinging up and down around zero. There isn't even a number that means "loud". Loudness is just how far the dots swing, measured across hundreds of them. The same goes for most of what we take for granted when we listen.</p>
+  <p>From far away you can see the shape of the whole event. Zoom into the boil and it turns into fuzz, and at full zoom you reach the individual numbers, each one a dot above or below zero. No single number means "loud". Loudness is how far the dots swing across hundreds of them, and the same is true of most of what we hear.</p>
   <h2>A picture of sound</h2>
-  <p>So the raw numbers are a hard place to start. There are an awful lot of them, and the things we actually hear, like pitch, aren't written down anywhere in the list. Almost every model in this post looks at sound as a picture instead.</p>
-  <p>Any sound can be thought of as many pitches playing at once. A <a href="https://en.wikipedia.org/wiki/Spectrogram">spectrogram</a> splits the sound into those pitches and shows how loud each one is over time. Time runs along the bottom, pitch runs up the side from low to high, and brighter means louder. Here's the kettle drawn both ways.</p>
+  <p>Raw numbers are a hard input. There are a lot of them, and pitch, which is most of what we hear, isn't written anywhere in the list. So almost every model in this post works on a picture of the sound instead.</p>
+  <p>Any sound can be split into many pitches playing at once. A <a href="https://en.wikipedia.org/wiki/Spectrogram">spectrogram</a> does that split and shows how loud each pitch is over time. Time goes left to right, pitch goes up from low to high, and brighter means louder. Here's the kettle as a waveform and as a spectrogram.</p>
 </section>
 
 <figure class="wide">
@@ -140,9 +141,9 @@
 </figure>
 
 <section class="col">
-  <p>Notice the thin vertical lines near the start and the end. That's the kettle's switch. A click is so short that it contains a bit of every pitch at once, so it lights up a whole column. The boil, on the other hand, is a broad smear, because thousands of bursting bubbles make noise at every pitch all the time. Over the course of the boil, the top of the picture slowly dims as the roar gets duller.<sup><a href="#fn1" id="r1">1</a></sup></p>
+  <p>The thin vertical lines near the start and the end are the switch. A click is so short that it contains every pitch at once, so it lights up a whole column. The boil is a broad smear, because thousands of bubbles burst at every pitch all the time. Later in the boil the top of the picture gets dimmer, as the roar gets duller.<sup><a href="#fn1" id="r1">1</a></sup></p>
   <h2>Cutting the picture into patches</h2>
-  <p>Most modern audio models are <a href="https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)">transformers</a>, the same family of network behind today's chatbots. A transformer reads a sequence of <em>tokens</em> (for a chatbot, each token is roughly a word or part of one), so the spectrogram has to be turned into a sequence too. The standard trick, borrowed from <a href="https://en.wikipedia.org/wiki/Vision_transformer">image models</a>, is to cut it into small squares called <em>patches</em>, flatten each one into a list of numbers, and treat each list as one token.</p>
+  <p>Most modern audio models are <a href="https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)">transformers</a>, the same kind of network used in chatbots. A transformer reads a sequence of <em>tokens</em> (for a chatbot, a token is roughly a word), so the spectrogram has to become a sequence too. The usual approach, borrowed from <a href="https://en.wikipedia.org/wiki/Vision_transformer">image models</a>, is to cut it into small squares called <em>patches</em>, flatten each one into a list of numbers, and use each list as a token.</p>
 </section>
 
 <figure class="wide">
@@ -159,12 +160,12 @@
 </figure>
 
 <section class="col">
-  <p>Once the sound is a row of tokens, the transformer does two things with it. First, every token gets to look at every other token (this is called <a href="https://en.wikipedia.org/wiki/Attention_(machine_learning)">attention</a>), so a patch of boil can work out that it's part of a long, steady roar rather than a one-off crackle. Second, attention on its own has no sense of order, so each token is also stamped with its position, a bit like page numbers in a book. Keep that stamp in mind, because it causes trouble when we try to count.</p>
-  <p>The figure's last step, hiding most of the patches, looks like a strange thing to do to a perfectly good picture. It's actually how most of these models learn.</p>
+  <p>Two things about transformers matter later. First, every token can look at every other token (this is called <a href="https://en.wikipedia.org/wiki/Attention_(machine_learning)">attention</a>), which is how a patch of boil can tell it belongs to a long roar and not a one-off crackle. Second, attention ignores order, so each token also gets a stamp saying where it sits, a bit like a page number. That stamp causes problems when we try to count.</p>
+  <p>The last step in the figure, hiding most of the patches, is how most of these models are trained.</p>
   <h2>Where the models come from</h2>
-  <p>Why would anyone train like that? The obvious way to build a kettle detector is to train a model from scratch on recordings labelled "kettle". But you'd need thousands of them, with every sound marked from start to finish, and that work is slow and expensive enough that it rarely gets done.</p>
-  <p>So audio has followed the path text and images took before it, and trains in two stages. First, a big general model learns from millions of unlabelled clips using <a href="https://en.wikipedia.org/wiki/Self-supervised_learning">self-supervised learning</a>. It sets itself a puzzle, usually hiding most of the patches and guessing what was there, and gets better at the puzzle by getting better at hearing. Then a much smaller labelled set adapts it to a specific job. Unlabelled audio is everywhere, which is why this has become the standard recipe.</p>
-  <p>I picked three of these general models to look at closely. All three are open and small enough to run on a laptop, but each learned from a different puzzle.</p>
+  <p>The direct way to build a kettle detector is to train a model from scratch on recordings labelled "kettle". That needs thousands of recordings with every sound marked from start to finish, and almost nobody has data like that.</p>
+  <p>So audio models are usually trained in two stages, like text and image models. First, a large general model trains on millions of unlabelled clips with <a href="https://en.wikipedia.org/wiki/Self-supervised_learning">self-supervised learning</a>. It hides most of the patches and learns to predict what was there, and doing that well forces it to learn a lot about how things sound. Then a much smaller labelled dataset adapts it to a specific task. Unlabelled audio is easy to get, so this is now the standard recipe.</p>
+  <p>I picked three of these general models, Dasheng, EAT and USAD. All three are open and run on a laptop, and each was trained on a different version of the guessing game.</p>
 </section>
 
 <figure class="wide">
@@ -188,9 +189,9 @@
 
 <section class="col">
   <h2>Teaching EAT fifteen words</h2>
-  <p>Out of the box, a general model like EAT can't tell you it heard a kettle. What it hands back is a long list of numbers describing the sound, which is useful to another program but not much use to you. To get names out of it, you need the second half of the recipe, <a href="https://en.wikipedia.org/wiki/Fine-tuning_(deep_learning)">fine-tuning</a>. You add a small layer on top that turns the model's view of each moment into labels, then train it a little longer on labelled examples.</p>
-  <p>I chose EAT as the base because, in my tests, it was the best of these models at noticing when something in a scene changes. I trained it on RealDESED, a collection of real home recordings labelled with fifteen everyday sounds, such as footsteps, dishes, doors, a light switch, a vacuum and a coffee machine. The whole thing took under an hour on one rented GPU.</p>
-  <p>On recordings it hadn't heard before, it gets about nine in ten right. That score is kinder than it sounds, though. It only asks whether each sound happened somewhere in a ten-second window, not when it started or stopped, and that difference matters in a moment. From here on I'll call the result fine-tuned EAT, to keep it apart from the original. Here's everything it reported while listening to our kettle.</p>
+  <p>A general model like EAT doesn't output names. It outputs a long list of numbers for each moment of audio. To get names, you <a href="https://en.wikipedia.org/wiki/Fine-tuning_(deep_learning)">fine-tune</a> it. You add a small layer on top that maps those numbers to labels, then train for a little longer on labelled examples.</p>
+  <p>I used EAT because in my tests it was the best of the three at noticing when something in a scene changed. I fine-tuned it on RealDESED, a set of real home recordings labelled with fifteen everyday sounds, including footsteps, dishes, doors, a light switch, a vacuum and a coffee machine. Training took under an hour on one rented GPU.</p>
+  <p>On recordings it hadn't seen, it gets about nine in ten right. That number is generous, because it only checks whether each sound occurred somewhere in a ten-second window, not when it started or stopped. I'll call the result fine-tuned EAT. Here's everything it reported for our kettle.</p>
 </section>
 
 <figure class="wide">
@@ -207,12 +208,12 @@
 
 <section class="col">
   <p id="guessCallback">A light switch, then running water, then a coffee machine, and then, for most of the boil… a vacuum cleaner.</p>
-  <p>It's easy to laugh, but I was actually quite pleased with this. Fine-tuned EAT is answering a multiple-choice question, and the right answer isn't one of the options. What it did manage was to split the recording into stretches that really are different, and give each one the closest name it had. "Light switch" lands at 2.7 seconds, exactly when the kettle clicks on. "Running water" and "coffee machine" cover the heating, when a kettle genuinely does sound like water being churned around. And out of the fifteen sounds it knows, a rolling boil is simply closest to a vacuum cleaner. That's the trade-off with fine-tuning. You get names, but only the ones you taught it.</p>
-  <p>The more interesting part, to me at least, is what it <em>didn't</em> say. After about 53 seconds it goes quiet, even though the kettle keeps boiling for another 45. And nothing in its output connects the click at the start to the quiet at the end, or recognises that one object was on the whole time.</p>
+  <p>I was fairly happy with this. Fine-tuned EAT can only choose from fifteen labels, and "kettle" isn't one of them, so it picks the nearest option for each part of the recording. It did split the recording into the right parts. "Light switch" lands at 2.7 seconds, when the kettle clicks on. "Running water" and "coffee machine" cover the heating, which does sound like water being churned. For the boil, the closest of its fifteen sounds is a vacuum cleaner.</p>
+  <p>The bigger problem is what it doesn't say. After about 53 seconds it stops reporting anything, though the kettle boils for another 45. Nothing in its output links the click at the start to the end of the boil, or says that one appliance was on the whole time.</p>
   <h2>Counting</h2>
-  <p>Going quiet halfway through a boil is one way to lose track of a sound. Miscounting it is another, and a lot of what we'd actually want to know about a home is a count. How many times did the kettle boil today? (Growing up, I couldn't have told you.) How many times did someone open the fridge?</p>
-  <p>Fifteen fixed names won't get you far here, because a home is full of sounds nobody thought to label. So I set the labels aside and went back to the general models underneath, which don't need a name for a sound, only an example of it, and tested whether they could count a sound that repeats.</p>
-  <p>The test works like this. Take a two-second example of the sound, squash it into a single summary by averaging the model's view of it, then slide that summary along the recording and count the moments where the two match.<sup><a href="#fn3" id="r3">3</a></sup> You can try the same idea yourself on the raw waveform of a bouncing ball.</p>
+  <p>Losing the boil halfway through is a failure to keep track. Counting is the same problem in another form, and a lot of what you'd want to know about a home is a count. How many times did the kettle boil today? How many times did someone open the fridge?</p>
+  <p>A home is full of sounds that aren't in any label set, so for counting I dropped the fine-tuned labels and went back to the general models. Those can be given an example of a sound instead of its name.</p>
+  <p>The test works like this. Take a two-second example of the sound and average the model's output over it into a single summary. Then slide that summary along the recording and count the places where it matches.<sup><a href="#fn3" id="r3">3</a></sup> You can try the same idea on the raw waveform of a bouncing ball.</p>
 </section>
 
 <figure class="wide">
@@ -237,10 +238,10 @@
 </figure>
 
 <section class="col">
-  <p>On a clean recording like this, matching the raw waveform works almost perfectly, because each bounce lines up with the first one and makes a sharp peak.</p>
-  <p>So I ran the same test with each model over 100 short recordings of a sound repeating, tuning on the first 50 and scoring on the last 50. It was a wipeout. Waveform matching scored 0.94 (where 1 is perfect), and no model got above 0.14, barely better than guessing. Size didn't help either. The 90-million-parameter models did no better than one about a hundred times smaller. For a while I took this to mean the models simply couldn't count. It turns out the way I was counting was a big part of the problem.</p>
-  <h2>Peaks, dips and page numbers</h2>
-  <p>To see why, here's a small re-creation, with a mug tapped six times over our kettle boiling.</p>
+  <p>On a clean recording, matching the raw waveform works almost perfectly. Each bounce lines up with the first one and makes a sharp peak.</p>
+  <p>So I ran the same test with each model on 100 short recordings of a repeating sound, tuning on the first 50 and scoring the last 50. Waveform matching scored 0.94, where 1 is perfect. No model scored above 0.14, which is close to guessing, and the 90-million-parameter models did no better than one a hundred times smaller. For a while I concluded that the models couldn't count. Most of the problem turned out to be how I was counting.</p>
+  <h2>Why the count failed</h2>
+  <p>Here's a small re-creation that shows what went wrong, a mug tapped six times over our kettle boiling.</p>
 </section>
 
 <figure class="wide">
@@ -259,8 +260,8 @@
 </figure>
 
 <section class="col">
-  <p>Look at where the taps are. In every model's curve they show up as <em>dips</em>, not peaks. That's because the two-second example is mostly boil. The tap lasts a fraction of a second, so the averaged summary ends up looking like boil, and the moments that match it <em>least</em> are the taps. Count peaks, as my test did, and every model finds nothing. Count dips instead, and USAD finds all six taps, while Dasheng finds all six plus two false alarms. The waveform has the opposite problem. With a kettle boiling underneath, the noise layered over each tap is different, so the later taps barely match the first.</p>
-  <p>EAT finds no taps at all. Its dips sit at the start of each ten-second chunk of audio I fed it instead. The reason shows up when you compare every moment of the kettle with every other moment.</p>
+  <p>In every model's curve, the taps are <em>dips</em>, not peaks. The two-second example is mostly boil with a fraction of a second of tap, so its average looks like boil, and the moments that match it <em>least</em> are the taps. Counting peaks, as my test did, finds nothing for any model. Counting dips, USAD finds all six taps and Dasheng finds all six plus two false alarms. The waveform has the opposite problem. The boil underneath each tap is different, so the later taps barely match the first.</p>
+  <p>EAT finds no taps either way. Its dips line up with the start of each ten-second chunk of audio I fed it. Comparing every moment of the kettle with every other moment shows why.</p>
 </section>
 
 <figure class="wide">
@@ -278,25 +279,25 @@
 </figure>
 
 <section class="col">
-  <p>The spectrogram's map follows the sound itself, with one big block while the boil is loudest, then another once the roar dulls and the kettle switches off. EAT and Dasheng show a grid instead. Remember the position stamps from earlier? The models' outputs still carry them. During the steady boil, two moments that sat at the same spot in different chunks look more alike to EAT than two moments a few seconds apart, even though the sound has barely changed.<sup><a href="#fn5" id="r5">5</a></sup> For naming a sound this hardly matters. For matching moments against each other, it's noise.</p>
-  <p>Reading from a middle layer of the model instead doesn't help, because the effect is even stronger there. What does fix it is surprisingly simple. Work out the average output at each position and subtract it, which flattens the grid completely.</p>
-  <p>One re-creation isn't proof, so I rebuilt the counting test at a bigger scale, with 120 clips of the boil and a short sound repeated two to eight times in each.<sup><a href="#fn6" id="r6">6</a></sup> The original rule failed again. Changing only the rule, to counting dips or to matching the start of the sound with the position stamps removed, roughly tripled Dasheng's score, to about 0.6. That put it ahead of raw waveform matching in the same noise (0.43). USAD improved too. EAT stayed weak, partly because it produces only about six outputs per second, which is coarse for something as short as a tap.</p>
-  <p>So the models mostly <em>heard</em> the repeats; what failed was how I asked them to keep count. That idea, that hearing is the easier part and keeping track is where things go wrong, runs through the rest of this post.</p>
+  <p>The spectrogram's map follows the sound, with one block during the loudest part of the boil and another once the roar dulls and the kettle switches off. EAT and Dasheng show a grid instead. This is the position stamp from earlier. Their outputs still encode where each moment sat in its ten-second chunk, so during the steady boil EAT rates two moments at the same position in different chunks as more alike than two moments a few seconds apart.<sup><a href="#fn5" id="r5">5</a></sup> That hardly matters for naming sounds, but it adds noise when you compare moments with each other.</p>
+  <p>Taking the outputs from a middle layer makes the effect stronger. Subtracting the average output at each position removes it completely.</p>
+  <p>One re-creation isn't proof, so I built a larger version of the test, with 120 clips of the boil and a short sound repeated two to eight times in each.<sup><a href="#fn6" id="r6">6</a></sup> The original rule failed again. Changing only the rule, to counting dips or to matching the start of the sound with the position stamps removed, roughly tripled Dasheng's score to about 0.6, ahead of raw waveform matching on the same clips (0.43). USAD improved too. EAT stayed weak, partly because it produces only about six outputs per second, which is too coarse for a tap.</p>
+  <p>So the models mostly did hear the repeats. What failed was the way I asked them to count, and the same thing comes up again in the rest of the post.</p>
   <h2>What about a bigger model?</h2>
-  <p>At this point you might reasonably be wondering why I'm fiddling with small models at all. There are now large audio-language models you can hand a recording and question in plain English. Inside, an audio encoder much like the models above turns the sound into tokens, and a language model reads them alongside your question.</p>
-  <p>Testing one properly needs something much longer than a two-minute kettle. SINS is a public dataset recorded continuously for a week in one person's home, with everyday activities like cooking, washing up and vacuuming labelled as they happen.<sup><a href="#fn7" id="r7">7</a></sup> From those labels I built 298 questions, such as whether the vacuum was on at a given moment, since when, for how long, and how many times, and paired each with ten minutes of audio.</p>
-  <p>Then I gave them to Audio Flamingo 3, NVIDIA's open audio-language model. It mostly answered "none". Overall it got 19% of the questions right, fewer than the 26% you'd get by ignoring the audio and always giving the most common answer. Some of that is down to my prompt and scoring, and I didn't test the biggest commercial models, but a recent long-audio benchmark, <a href="https://arxiv.org/abs/2609.01542">TAG-Bench</a>, found the same weakness. When a sound repeats, even the best model it tested got the count right only 13% of the time.</p>
-  <p><a href="https://huggingface.co/blog/thinkingmachines-inkling">Inkling</a>, Thinking Machines Lab's open model from July, told a similar story (I mostly tested its smaller sibling, Inkling-Small). It's very good with voices, and can tell not just what someone said but how they felt saying it. Home sounds were a different story. Asked which of fifteen everyday sounds were in a clip, it scored 0.43 out of 1, well behind the 0.62 of a small model trained on AudioSet labels, and whenever I asked how many times a sound happened, or which came first, it was at chance.</p>
-  <p>Why would a model that can hear how someone feels miss a vacuum cleaner? Mostly because of what it was trained, and rewarded, on. Speech comes with enormous amounts of matching text, so a model can be trained and graded on turning talking into words at huge scale. Everyday sounds rarely get more than a one-line caption ("a kettle boiling"), and almost never a note of when each one started and stopped.</p>
-  <p>Their mistakes give the training away, too. Run <a href="https://github.com/openai/whisper">Whisper</a> over an hour of an empty home and it fills most of it with invented subtitles, over and over.<sup><a href="#fn8" id="r8">8</a></sup></p>
+  <p>You might ask why I'm bothering with small models when there are large audio-language models you can hand a recording and question in plain English. These have an audio encoder, much like the models above, that turns sound into tokens, and a language model that reads those tokens along with your question.</p>
+  <p>To test one on something longer than a kettle, I used SINS, a public dataset recorded continuously for a week in one person's home, with activities like cooking, washing up and vacuuming labelled as they happen.<sup><a href="#fn7" id="r7">7</a></sup> From those labels I built 298 questions, such as whether the vacuum was on at a given moment, since when, for how long and how many times, and paired each with ten minutes of audio.</p>
+  <p>I gave them to Audio Flamingo 3, NVIDIA's open audio-language model. It mostly answered "none" and got 19% right, worse than the 26% you get by ignoring the audio and always giving the most common answer. Part of that is my prompts and scoring, and I didn't test the largest commercial models. But <a href="https://arxiv.org/abs/2609.01542">TAG-Bench</a>, a recent long-audio benchmark, found the same problem. When a sound repeats, the best model it tested counted it correctly 13% of the time.</p>
+  <p><a href="https://huggingface.co/blog/thinkingmachines-inkling">Inkling</a>, the open model Thinking Machines Lab released in July, gave similar results (I mostly tested its smaller version, Inkling-Small). It's good with voices, including the emotion in them. On home sounds it scored 0.43 out of 1 at picking which of fifteen were in a clip, against 0.62 for a small model trained on AudioSet labels. When I asked how many times something happened, or which of two sounds came first, it was at chance.</p>
+  <p>The likely reason is training data. Speech comes with huge amounts of matching text, so models can be trained and scored on transcription at scale. Everyday sounds usually get a one-line caption at most ("a kettle boiling"), and almost never a record of when each one started and stopped.</p>
+  <p>The training data shows in the mistakes, too. I ran <a href="https://github.com/openai/whisper">Whisper</a> over an hour of the same home with nobody in it, and it filled most of the hour with this sentence.<sup><a href="#fn8" id="r8">8</a></sup></p>
   <blockquote>Thank you very much for watching this video and I will see you in much for watching.</blockquote>
-  <p>The sound isn't lost, though. Whisper, trained only on speech, <a href="https://arxiv.org/abs/2307.03183">carries plenty of information about background sounds</a>, and <a href="https://arxiv.org/abs/2609.05871">Where Does the Sound Go?</a> traced sound through audio-language models layer by layer and found non-speech details still there near the very end, even when the answers about them were close to chance. The models heard it; nothing in their training asked them to keep time, which is the same pattern we saw with counting.</p>
+  <p>The information isn't necessarily missing from these models. Whisper, trained only on speech, <a href="https://arxiv.org/abs/2307.03183">carries a lot of information about background sounds</a>, and <a href="https://arxiv.org/abs/2609.05871">Where Does the Sound Go?</a> traced sound through audio-language models layer by layer and found non-speech information still present near the output, even when the models' answers were close to chance. As with counting, the models picked up the sound but weren't trained to say when things happened.</p>
   
 <h2>Keeping a diary</h2>
-  <p>If the models can hear but can't keep track, maybe they shouldn't have to. The approach I ended up with doesn't ask a model to remember the audio at all. It splits the job in two.</p>
-  <p>First, a sound-recognition model listens all the time and keeps a <em>diary</em>, which is just a plain list of entries, each saying what was going on and from when to when. For our kettle, the whole diary is three lines long. The kettle was on and heating from 0:02.7 to 0:12.7, on and boiling from 0:12.7 to 1:39.0, and then off. A new line is written only when something changes, and short flickers are smoothed over, so one long boil becomes one entry rather than thirty.<sup><a href="#fn9" id="r9">9</a></sup></p>
-  <p>Second, questions are answered by reading that list, not by listening again. "How long did it boil?" becomes "subtract the start of the boiling entry from its end".</p>
-  <p>I should say this isn't a new idea, and I didn't come up with it. In audio, it's close to what researchers call sound event detection, finding each sound along with its start and end, which has had its own yearly challenge, <a href="https://dcase.community/">DCASE</a>, for about a decade. The diary adds the smoothing and a way to ask it questions. In video, <a href="https://arxiv.org/abs/2204.00598">Socratic Models</a> (2022) turned first-person footage into a running text log and answered questions by reading it, and <a href="https://arxiv.org/abs/2602.14612">a 2026 paper</a> does the same with long audio recordings. Try asking the kettle's diary something.</p>
+  <p>The approach I ended up with doesn't ask a model to remember the audio. It splits the problem into two steps.</p>
+  <p>First, a sound-recognition model listens continuously and keeps a <em>diary</em>, a list of entries that each say what was going on and from when to when. Our kettle's diary has three entries. It was on and heating from 0:02.7 to 0:12.7, on and boiling from 0:12.7 to 1:39.0, and then off. A new entry is written only when something changes, and short flickers are smoothed out, so one long boil is one entry and not thirty.<sup><a href="#fn9" id="r9">9</a></sup></p>
+  <p>Second, questions are answered from that list without listening again. "How long did it boil?" becomes the end of the boiling entry minus its start.</p>
+  <p>This isn't my idea. In audio it's close to sound event detection, which means finding each sound along with its start and end time, and which has had a yearly challenge, <a href="https://dcase.community/">DCASE</a>, for about a decade. I added the smoothing and a way to query the result. In video, <a href="https://arxiv.org/abs/2204.00598">Socratic Models</a> (2022) turned first-person footage into a text log and answered questions by reading it, and <a href="https://arxiv.org/abs/2602.14612">a 2026 paper</a> does the same with long audio recordings. You can ask the kettle's diary some questions below.</p>
 </section>
 
 <figure class="wide">
@@ -315,7 +316,7 @@
 
 <section class="col">
   <h2>A week in one home</h2>
-  <p>Now for the real test, with the same week of home audio and the same 298 questions that Audio Flamingo struggled with. This time the diary was written by a model built on <a href="https://github.com/microsoft/unilm/tree/master/beats">BEATs</a>, another general model like EAT and one of the best in my tests at picking out kitchen sounds, fine-tuned to recognise that home's activities (cooking, washing up, vacuuming and so on). Every question was then answered from the diary alone.</p>
+  <p>Then I ran the same week of audio and the same 298 questions through a diary. This time a model built on <a href="https://github.com/microsoft/unilm/tree/master/beats">BEATs</a> wrote it. BEATs is another general model, and one of the best in my tests at recognising kitchen sounds, and I fine-tuned it on that home's activities. Every question was answered from the diary alone.</p>
 </section>
 
 <figure class="wide">
@@ -324,16 +325,16 @@
 </figure>
 
 <section class="col">
-  <p>The diary gets 87% of the questions right, against Audio Flamingo's 19%, and the gap holds up when the questions are resampled. It's weakest on "how many times?", which is our counting problem again. The surprising part was which half did the work. Handing the same diary to a general language model (Qwen) and asking in plain English barely helped, lifting its score from 25% to 34%. What got to 87% was answering with small, exact queries that look things up and subtract, like this one:</p>
+  <p>The diary got 87% right, against Audio Flamingo's 19%, and the gap holds up when the questions are resampled. Its weakest category was "how many times?", which is the counting problem again. I didn't expect how much the second step mattered. Giving the same diary to a general language model (Qwen) and asking in plain English only took it from 25% to 34%. The 87% came from answering with small exact queries that look entries up and subtract, like this one.</p>
   <pre class="snippet">def how_long(diary, thing):
     stretches = [e for e in diary if e.thing == thing]
     return sum(e.end - e.start for e in stretches)
 
 how_long(kettle_diary, "boiling")   # 86.3 seconds</pre>
-  <p>So writing things down turned out to be only half of it. The other half was doing the arithmetic properly.</p>
-  <p>I'd treat this as a demonstration rather than a benchmark. It's one home, and the diary's vocabulary was set up for that home's activities, which Audio Flamingo didn't get. The whole system runs on an ordinary laptop processor, using about 7% of one core to keep up with a home around the clock. Plenty didn't work along the way, and the appendix lists all of it.</p>
+  <p>A language model reading the diary still got most questions wrong. It took exact lookups and subtraction to get them right.</p>
+  <p>This is a demonstration, not a benchmark. It's one home, and the diary's labels were chosen for that home's activities, which Audio Flamingo didn't have. The system runs on an ordinary laptop processor and uses about 7% of one core to keep up in real time. A lot didn't work along the way, and the appendix lists it.</p>
   <h2>Back to the kettle</h2>
-  <p>Let's play it one last time, and this time watch the diary being written.</p>
+  <p>Here's the kettle one last time, with its diary being written as it plays.</p>
 </section>
 
 <figure class="wide">
@@ -351,9 +352,9 @@ how_long(kettle_diary, "boiling")   # 86.3 seconds</pre>
 </figure>
 
 <section class="col">
-  <p>So what does a kettle know? It depends on who's listening. To the microphone, it's 1.76 million numbers. The general models know what a boil sounds like, but on their own they don't keep track of when this one started. Fine-tuned EAT, taught fifteen words, calls it a vacuum cleaner for fifty seconds. And the diary records that it switched on at 0:02.7, boiled for 86 seconds and switched itself off, which is all anyone was ever going to ask it.</p>
-  <p>The models could already hear the kettle. What none of them could do on its own was keep track of it, and to me that gap is the most interesting thing in audio right now.</p>
-  <p>The diary's format is a choice I made by hand, both what to write down and how. Rich Sutton's <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">bitter lesson</a> says hand-made choices like that tend to lose out, eventually, to models that learn for themselves what's worth keeping. Which raises the question for my next post. How do these models learn to hear in the first place, and why do different ways of teaching them make them hear so differently? After that, I'd like to go the other way, to diffusion models that generate sound instead of describing it.</p>
+  <p>So what does a kettle know? To the microphone it's 1.76 million numbers. The general models can tell what a boil sounds like, but they don't keep track of when this one started. Fine-tuned EAT, with fifteen words to choose from, calls it a vacuum cleaner for fifty seconds. The diary records that it switched on at 0:02.7, boiled for 86 seconds and switched itself off, which covers most of what anyone would ask about it.</p>
+  <p>The models I tested could all hear the kettle. None of them could keep track of it on their own, and that's the part of audio I most want to work on.</p>
+  <p>The diary's format is something I designed by hand, which goes against Rich Sutton's <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">bitter lesson</a>. Hand-designed parts like this tend to lose, eventually, to models that learn for themselves what to keep. So the next post looks at how these models learn to hear in the first place, and why different training puzzles make them hear differently. After that I'd like to go the other way, to diffusion models that generate sound instead of describing it.</p>
   <p>Thanks for reading!</p>
   <p class="sign">Asad</p>
 </section>

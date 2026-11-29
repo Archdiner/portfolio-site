@@ -23,6 +23,7 @@ const S = { clips: {} };
 
 /* ------------------------------------------------------------------ boot */
 async function boot() {
+  buildToc();
   const names = ["kettle", "codec_original", "codec_8khz", "codec_4khz", "hpss_mix", "hpss_harmonic", "hpss_percussive", "bouncing_ball"];
   const [results, taps, similarity, sources, bounce, ...clips] = await Promise.all(
     ["results", "taps", "similarity", "sources", "bouncing_onsets", ...names].map(json));
@@ -453,7 +454,7 @@ function barPanel({ title, sub, rows, max = 1, floor = null, floorLabel = "" }) 
     const y = top + i * rowH;
     b += `<text x="${labelW - 8}" y="${y + 15}" text-anchor="end" font-size="12" fill="${r.strong ? C.ink : C.muted}" font-weight="${r.strong ? 600 : 400}">${esc(r.label)}</text>`;
     b += `<rect x="${labelW}" y="${y + 4}" width="${Math.max(2, X(r.v) - labelW)}" height="15" rx="2" fill="${r.color}" opacity="${r.strong ? 1 : 0.85}"/>`;
-    b += `<text x="${X(r.v) + 6}" y="${y + 15}" font-size="12" font-family="IBM Plex Mono" fill="${C.ink}">${r.v.toFixed(2)}</text>`;
+    b += `<text x="${X(r.v) + 6}" y="${y + 15}" font-size="12" font-family="EB Garamond" fill="${C.ink}">${r.v.toFixed(2)}</text>`;
   });
   if (floor != null) {
     b += `<line x1="${X(floor)}" x2="${X(floor)}" y1="${top}" y2="${top + rows.length * rowH}" stroke="${C.ink}" stroke-dasharray="3 3" opacity=".55"/>`;
@@ -498,7 +499,7 @@ function drawBounce() {
     g.strokeStyle = C.teal; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, 14); g.lineTo(x, h); g.stroke();
     const isLast = i === xs.length - 1;
     if (isLast || (x - prev > 16 && lastX - x > 16)) {
-      g.fillStyle = C.teal; g.font = "600 11px 'IBM Plex Sans'"; g.textAlign = "center"; g.fillText(i + 1, Math.max(5, x), 11); prev = x;
+      g.fillStyle = C.teal; g.font = "600 11px 'EB Garamond'"; g.textAlign = "center"; g.fillText(i + 1, Math.max(5, x), 11); prev = x;
     }
   });
 }
@@ -559,7 +560,7 @@ function memoryChart(target, keys, title) {
     series.forEach(([k, , c], si) => {
       const yy = y + si * (bh + gap);
       b += `<rect x="${labelW}" y="${yy}" width="${Math.max(2, X(d[k]) - labelW)}" height="${bh}" rx="2" fill="${c}"/>`;
-      b += `<text x="${X(d[k]) + 5}" y="${yy + 9.5}" font-size="11" font-family="IBM Plex Mono" fill="${C.ink}">${d[k].toFixed(2)}</text>`;
+      b += `<text x="${X(d[k]) + 5}" y="${yy + 9.5}" font-size="11" font-family="EB Garamond" fill="${C.ink}">${d[k].toFixed(2)}</text>`;
     });
   });
   $(target).innerHTML = `<div class="chart"><p class="chart-title">${title}</p>${svg(W, H, b, title)}</div>`;
@@ -583,7 +584,7 @@ function buildCost() {
     b += `<text x="${labelW - 12}" y="${y + 15}" text-anchor="end" font-size="13" fill="${C.ink}">${l}</text>`;
     b += `<rect x="${labelW}" y="${y + 2}" width="${W - labelW - 10}" height="18" rx="3" fill="#efefef"/>`;
     b += `<rect x="${labelW}" y="${y + 2}" width="${Math.max(2, X(hrs) - labelW)}" height="18" rx="3" fill="${c}"/>`;
-    b += `<text x="${X(hrs) + 8}" y="${y + 15.5}" font-size="12" font-family="IBM Plex Mono" fill="${C.ink}">${fmtT(hrs)} · ${(rtf * 100).toFixed(1)}% of a core</text>`;
+    b += `<text x="${X(hrs) + 8}" y="${y + 15.5}" font-size="12" font-family="EB Garamond" fill="${C.ink}">${fmtT(hrs)} · ${(rtf * 100).toFixed(1)}% of a core</text>`;
   });
   $("#costChart").innerHTML = `<div class="chart"><p class="chart-title">Processor time to listen to one day</p>${svg(W, H, b, "Compute cost per day")}</div>`;
 }
@@ -675,7 +676,7 @@ function drawPatches() {
     if (!hid) { g.imageSmoothingEnabled = true; g.drawImage(PT.img, sx, sy, d.pt, d.pf, x, y, pw, ph); continue; }
     if (!PT.goal) {
       g.fillStyle = "#262626"; g.fillRect(x, y, pw, ph);
-      g.fillStyle = "#8a8a8a"; g.font = `500 ${Math.min(16, pw * 0.5)}px 'IBM Plex Sans'`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("?", x + pw / 2, y + ph / 2);
+      g.fillStyle = "#8a8a8a"; g.font = `500 ${Math.min(16, pw * 0.5)}px 'EB Garamond'`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("?", x + pw / 2, y + ph / 2);
     } else if (PT.goal === "redraw") {
       tg.drawImage(PT.img, sx, sy, d.pt, d.pf, 0, 0, 3, 3);
       g.imageSmoothingEnabled = true; g.drawImage(tmp, 0, 0, 3, 3, x, y, pw, ph);
@@ -691,7 +692,7 @@ function drawPatches() {
   if (teacherBar) {
     const y = h - teacherBar + 6;
     g.fillStyle = `rgb(${Math.round(sum[0] / n)},${Math.round(sum[1] / n)},${Math.round(sum[2] / n)})`; g.fillRect(0, y, w, teacherBar - 6);
-    g.fillStyle = "#fff"; g.font = "500 11px 'IBM Plex Sans'"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText("teacher's summary of the whole clip", 8, y + (teacherBar - 6) / 2);
+    g.fillStyle = "#fff"; g.font = "500 11px 'EB Garamond'"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText("teacher's summary of the whole clip", 8, y + (teacherBar - 6) / 2);
   }
   $("#patchNote").textContent = PATCH_NOTES[PT.goal || PT.step];
 }
@@ -752,8 +753,8 @@ function buildFlip() {
     const yl = top + L.indexOf(e.id) * rowH + 10, yr = top + R.indexOf(e.id) * rowH + 10, col = FAM[ENC[e.id][1]];
     b += `<line x1="${xl + 8}" y1="${yl}" x2="${xr - 8}" y2="${yr}" stroke="${col}" stroke-width="2.2" opacity=".75"/>`;
     b += `<circle cx="${xl + 8}" cy="${yl}" r="4" fill="${col}"/><circle cx="${xr - 8}" cy="${yr}" r="4" fill="${col}"/>`;
-    b += `<text x="${xl - 4}" y="${yl + 4}" text-anchor="end" font-size="12" fill="${C.ink}">${ENC[e.id][0]} <tspan font-family="IBM Plex Mono" fill="${C.muted}">${e.epic_dense.toFixed(2)}</tspan></text>`;
-    b += `<text x="${xr + 4}" y="${yr + 4}" font-size="12" fill="${C.ink}"><tspan font-family="IBM Plex Mono" fill="${C.muted}">${e.cremad.toFixed(2)}</tspan> ${ENC[e.id][0]}</text>`;
+    b += `<text x="${xl - 4}" y="${yl + 4}" text-anchor="end" font-size="12" fill="${C.ink}">${ENC[e.id][0]} <tspan font-family="EB Garamond" fill="${C.muted}">${e.epic_dense.toFixed(2)}</tspan></text>`;
+    b += `<text x="${xr + 4}" y="${yr + 4}" font-size="12" fill="${C.ink}"><tspan font-family="EB Garamond" fill="${C.muted}">${e.cremad.toFixed(2)}</tspan> ${ENC[e.id][0]}</text>`;
   });
   $("#flipChart").innerHTML = `<div class="chart"><p class="chart-title">The same eight listeners, ranked on two tasks</p>${svg(W, H, b, "Rank flip between kitchen events and voice emotion")}</div>`;
 }
@@ -780,8 +781,8 @@ function drawCurve() {
     const X = (e) => ox + 34 + (e / 9) * (pw - 44), Y = (v) => top + ph - ((v - lo) / (hi - lo)) * ph;
     let b = `<text x="${ox}" y="16" font-size="13" font-weight="600" fill="${C.ink}">${title}</text>`;
     for (let i = 0; i <= 4; i++) { const v = lo + ((hi - lo) * i) / 4, y = Y(v);
-      b += `<line x1="${ox + 34}" x2="${ox + pw - 10}" y1="${y}" y2="${y}" stroke="${C.line}"/><text x="${ox + 28}" y="${y + 4}" text-anchor="end" font-size="10" font-family="IBM Plex Mono" fill="${C.faint}">${fmt(v)}</text>`; }
-    for (let e = 0; e <= 9; e += 3) b += `<text x="${X(e)}" y="${top + ph + 16}" text-anchor="middle" font-size="10" font-family="IBM Plex Mono" fill="${C.faint}">${e}</text>`;
+      b += `<line x1="${ox + 34}" x2="${ox + pw - 10}" y1="${y}" y2="${y}" stroke="${C.line}"/><text x="${ox + 28}" y="${y + 4}" text-anchor="end" font-size="10" font-family="EB Garamond" fill="${C.faint}">${fmt(v)}</text>`; }
+    for (let e = 0; e <= 9; e += 3) b += `<text x="${X(e)}" y="${top + ph + 16}" text-anchor="middle" font-size="10" font-family="EB Garamond" fill="${C.faint}">${e}</text>`;
     if (key === "f1") {
       b += `<rect x="${ox + 34}" y="${Y(0.906)}" width="${pw - 44}" height="${Y(0.888) - Y(0.906)}" fill="${C.ink}" opacity=".07"/>`;
       b += `<line x1="${ox + 34}" x2="${ox + pw - 10}" y1="${Y(0.897)}" y2="${Y(0.897)}" stroke="${C.ink}" stroke-dasharray="4 3"/>`;
@@ -977,7 +978,7 @@ function benchPatch(cv, goal) {
       g.strokeStyle = C.ink; g.lineWidth = 1.2; g.strokeRect(x + 1, y + 1, pw - 2, ph - 2); g.lineWidth = 1;
     }
   }
-  const y = h - bar; g.font = "500 11px 'IBM Plex Sans'"; g.textBaseline = "middle"; g.textAlign = "left";
+  const y = h - bar; g.font = "500 11px 'EB Garamond'"; g.textBaseline = "middle"; g.textAlign = "left";
   const seg = (x0, x1, col, txt) => { g.fillStyle = col; g.fillRect(x0, y, x1 - x0 - 2, bar); g.fillStyle = "#fff"; g.fillText(txt, x0 + 6, y + bar / 2); };
   if (goal === "labels") { const cut = (12.7 / 24) * w; seg(0, cut, C.gold, "label: kettle heating"); seg(cut, w, C.teal, "label: kettle boiling"); }
   else if (goal === "expert") seg(0, w, C.ink, "target: what the real Dasheng outputs for each window");
@@ -1129,12 +1130,12 @@ async function buildBenchTable() {
       const res = (R[`${key} ${layer}`] || R[`${key} last`])[rule], yy = y + ri * (bh + gap);
       const note = layer !== "last" && !R[`${key} ${layer}`] ? "*" : "";
       b += `<rect x="${labelW}" y="${yy}" width="${Math.max(2, X(res.acc) - labelW)}" height="${bh}" rx="2" fill="${c}"/>`;
-      b += `<text x="${X(res.acc) + 5}" y="${yy + 9.5}" font-size="11" font-family="IBM Plex Mono" fill="${C.ink}">${res.acc.toFixed(2)}${note}</text>`;
+      b += `<text x="${X(res.acc) + 5}" y="${yy + 9.5}" font-size="11" font-family="EB Garamond" fill="${C.ink}">${res.acc.toFixed(2)}${note}</text>`;
     });
   });
   const wy = top + rows.length * gh, wv = R.waveform.peaks.acc;
   b += `<text x="${labelW - 10}" y="${wy + 10}" text-anchor="end" font-size="13" fill="${C.ink}">raw waveform</text>`;
-  b += `<rect x="${labelW}" y="${wy + 1}" width="${X(wv) - labelW}" height="${bh}" rx="2" fill="${C.ink}"/><text x="${X(wv) + 5}" y="${wy + 10.5}" font-size="11" font-family="IBM Plex Mono" fill="${C.ink}">${wv.toFixed(2)}</text>`;
+  b += `<rect x="${labelW}" y="${wy + 1}" width="${X(wv) - labelW}" height="${bh}" rx="2" fill="${C.ink}"/><text x="${X(wv) + 5}" y="${wy + 10.5}" font-size="11" font-family="EB Garamond" fill="${C.ink}">${wv.toFixed(2)}</text>`;
   const cx = X(d.chance_exact);
   b += `<line x1="${cx}" x2="${cx}" y1="${top - 4}" y2="${wy + 16}" stroke="${C.ink}" stroke-dasharray="4 3" opacity=".6"/><text x="${cx + 4}" y="${wy + 30}" font-size="11" fill="${C.muted}">guessing the most common count (${d.chance_exact.toFixed(2)})</text>`;
   $("#benchTable").innerHTML = `<div class="chart"><p class="chart-title">Counting repeats, rebuilt: three rules, the same models</p>${svg(W, H, b, "Rebuilt counting test")}<p class="chart-sub" style="margin-top:6px">* USAD is barely affected by window position and the spectrogram not at all, so their third bar matches the start without removing anything.</p></div>`;
@@ -1361,3 +1362,23 @@ function obFrame(now) {
 }
 
 boot();
+
+/* ------------------------------------------------------------------ contents rail */
+function buildToc() {
+  const nav = $("#toc"); if (!nav) return;
+  const hs = [...document.querySelectorAll("main h2")];
+  const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  hs.forEach((h) => { if (!h.id) h.id = slug(h.textContent); });
+  nav.innerHTML = `<p class="toc-title">Contents</p><ol>${hs.map((h) => `<li><a href="#${h.id}">${esc(h.textContent)}</a></li>`).join("")}</ol>`;
+  const links = [...nav.querySelectorAll("a")];
+  const update = () => {
+    const y = innerHeight * 0.3;
+    let cur = -1;
+    hs.forEach((h, i) => { if (h.getBoundingClientRect().top < y) cur = i; });
+    links.forEach((a, i) => a.classList.toggle("on", i === cur));
+    nav.classList.toggle("shown", hs.length && hs[0].getBoundingClientRect().top < innerHeight);
+  };
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
+}
