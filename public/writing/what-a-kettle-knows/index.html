@@ -5,7 +5,7 @@
 <base href="/writing/what-a-kettle-knows/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d03a2f'/%3E%3Cpath d='M10 13h12v7a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4z' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Cpath d='M22 15l4 2-4 2' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E">
-<title>What a Kettle Knows</title>
+<title>What Do Sounds Say?</title>
 <meta name="description" content="I tried to teach a computer to listen to a kitchen the way we do.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,14 +17,14 @@
 <nav class="toc" id="toc" aria-label="Contents"></nav>
 
 <header class="masthead">
-  <a class="wordmark" href="/">Asad Rizvi</a>
-  <a class="mono masthead-link" href="/writing/">Writing</a>
+  <a class="back" href="/" aria-label="Back to the homepage"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="masthead-link" href="/writing/">More writing</a>
 </header>
 
 <main>
 
 <header class="title">
-  <h1>What a Kettle Knows</h1>
+  <h1>What Do Sounds Say?</h1>
   <p class="byline">Asad Rizvi</p>
   <p class="date">November 2026</p>
 </header>
@@ -349,7 +349,7 @@ how_long(kettle_diary, "boiling")   # 86.3 seconds</pre>
 </figure>
 
 <section class="col">
-  <p>So what does a kettle know? To the microphone it's 1.76 million numbers. The general models can tell what a boil sounds like, but they don't keep track of when this one started. Fine-tuned EAT, with fifteen words to choose from, calls it a vacuum cleaner for fifty seconds. The diary records that it switched on at 0:02.7, boiled for 86 seconds and switched itself off, which covers most of what anyone would ask about it.</p>
+  <p>So what does this sound say? It depends on who's listening. To the microphone it's 1.76 million numbers. The general models can tell what a boil sounds like, but they don't keep track of when this one started. Fine-tuned EAT, with fifteen words to choose from, calls it a vacuum cleaner for fifty seconds. The diary records that it switched on at 0:02.7, boiled for 86 seconds and switched itself off, which covers most of what anyone would ask about it.</p>
   <p>The models I tested could all hear the kettle. None of them could keep track of it on their own, and that's the part of audio I most want to work on.</p>
   <p>The diary's format is something I designed by hand, which goes against Rich Sutton's <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">bitter lesson</a>. Hand-designed parts like this tend to lose, eventually, to models that learn for themselves what to keep. So the next post looks at how these models learn to hear in the first place, and why different training puzzles make them hear differently. After that I'd like to go the other way, to diffusion models that generate sound instead of describing it.</p>
   <p>Thanks for reading!</p>

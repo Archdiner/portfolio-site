@@ -1,4 +1,4 @@
-/* What a Kettle Knows: interactions.
+/* What Do Sounds Say?: interactions.
    Every number and every label is loaded from assets/data (generated from the
    tinker-proj results and the Freesound recordings). Prose lives in index.html. */
 

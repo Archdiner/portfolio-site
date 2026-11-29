@@ -434,3 +434,6 @@ figure.wide{max-width:var(--col)}
   .toc li a.on{color:var(--ink)}
   .toc li a.on::before{content:"";position:absolute;left:2px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--ink)}
 }
+
+.back{display:inline-flex;align-items:center;color:#555;text-decoration:none;padding:4px;margin:-4px;border-radius:4px;transition:color .2s}
+.back:hover{color:var(--ink)}
