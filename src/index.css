@@ -5,14 +5,15 @@
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, Calibri, sans-serif;
-  background: #f4efe4;
+  font-family: "Source Serif 4", Georgia, serif;
+  background: #ffffff;
+  color: #111111;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-feature-settings: "liga" 1, "kern" 1;
 }
 
-/* Large sans headings read best with slightly tighter tracking */
+/* Large headings read best with slightly tighter tracking */
 .font-display { letter-spacing: -0.02em; }
 
 /* editorial link underline: thin, offset, drawn on hover */
@@ -23,6 +24,6 @@ body {
   text-decoration-thickness: 1px;
   transition: text-decoration-color 0.2s, color 0.2s;
 }
-.link-ul:hover { color: #7c2b26; text-decoration-color: #7c2b26; }
+.link-ul:hover { color: #b2365f; text-decoration-color: #b2365f; }
 
-::selection { background: #7c2b26; color: #ffffff; }
+::selection { background: #f9d3c4; color: #111111; }

@@ -7,20 +7,19 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        // Native system UI stack — most universally readable, no webfont download.
-        // Renders San Francisco (Apple), Segoe UI (Windows), Roboto (Android), Calibri/Arial fallback.
-        display: ['system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'Calibri', 'sans-serif'],
-        sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'Calibri', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+        // Matches /writing: Source Serif 4 for text, Hanken Grotesk for meta.
+        display: ['"Source Serif 4"', 'Georgia', 'serif'],
+        sans: ['"Source Serif 4"', 'Georgia', 'serif'],
+        mono: ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],
       },
       colors: {
-        paper: '#f4efe4',   // warm paper
-        ink: '#1b1813',     // warm near-black
-        blood: '#7c2b26',   // oxblood — links, hover, hobby words
+        paper: '#ffffff',   // white, as on /writing
+        ink: '#111111',
+        blood: '#b2365f',   // links, hover
         clay: '#cf9a86',    // light warm accent, used only on the dark footer
-        muted: '#6f6a5e',   // secondary text / meta
-        faint: '#e9e2d3',   // subtle fills (thumbnails, tags)
-        line: 'rgba(27,24,16,0.15)',
+        muted: '#666666',   // secondary text / meta
+        faint: '#f2f2f2',   // subtle fills (thumbnails, tags)
+        line: 'rgba(0,0,0,0.12)',
       },
     },
   },
