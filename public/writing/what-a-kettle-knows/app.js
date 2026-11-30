@@ -161,21 +161,25 @@ function drawSpec(cv, spec, playFrac = null) {
 function svg(w, h, body, label) { return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">${body}</svg>`; }
 
 /* ------------------------------------------------------------------ cold open */
-const GUESS = {
-  vacuum: ["You guessed a vacuum cleaner", "Hold that thought. You're not the only one who heard a vacuum cleaner in this recording, and later we'll meet a model that did too."],
-  tea: ["You guessed someone making tea", "Very close. This is the first half of making tea, the kettle, from the moment it's switched on to the moment it switches itself off."],
-  rain: ["You guessed rain on a window", "Fair enough. A rolling boil and rain both hiss, because both are thousands of tiny impacts at once. The clicks at the start and the end give the kettle away."],
-  coffee: ["You guessed a coffee machine", "Good instinct, since it's a kitchen machine heating water. Later you'll meet a model that made exactly the same guess."],
+const GUESS = {  // [headline, explanation]; kettle is the one right answer
+  kettle: ["Yes, well done. It's an electric kettle.", "The click at the start, the slow build to a steady roar and the click when it switches itself off give it away."],
+  vacuum: ["Not quite. It's an electric kettle.", "You're in good company, though. Later in the post a model makes exactly the same guess."],
+  hairdryer: ["Not quite. It's an electric kettle.", "A hairdryer roars too, but it starts at full blast. This one builds up slowly and clicks off by itself."],
+  washer: ["Not quite. It's an electric kettle.", "A washing machine churns in cycles. This builds into one steady roar and then clicks off by itself."],
 };
 let heardMax = 0;
 function buildBlind() {
   drawBlind();
   $$("[data-guess]").forEach((b) => b.addEventListener("click", () => {
     S.guess = b.dataset.guess;
-    const [tag, sub] = GUESS[S.guess];
-    $("#revealTag").textContent = tag;
+    const [big, sub] = GUESS[S.guess];
+    $("#revealBig").textContent = big;
     $("#revealSub").textContent = sub;
-    $("#guess").hidden = true;
+    $$("[data-guess]").forEach((x) => {
+      x.disabled = true;
+      x.classList.toggle("right", x.dataset.guess === "kettle");
+      x.classList.toggle("wrong", x === b && x.dataset.guess !== "kettle");
+    });
     $("#reveal").hidden = false;
     heardMax = 1; drawBlind();
     const bp = $("#blindPins");
@@ -187,7 +191,24 @@ function buildBlind() {
   }));
 }
 function drawBlind() {
-  drawWave($("#blindWave"), S.k.peaks, { color: C.peach, bg: C.dark, upto: heardMax, ghost: "#222222" });
+  // the hero waveform as rounded bars: grey until heard, then magma, like the spectrograms
+  const cv = $("#blindWave"); if (!cv || !S.k) return;
+  const { g, w, h } = sizeCanvas(cv), pk = S.k.peaks, n = pk.hi.length, mid = h / 2;
+  g.clearRect(0, 0, w, h);
+  const bw = 2.5, gap = 1.75, nb = Math.max(1, Math.floor(w / (bw + gap)));
+  const L = lut(), col = (f) => { const c = L[Math.round(70 + f * 160)]; return `rgb(${c[0]},${c[1]},${c[2]})`; };
+  const ms = [];
+  for (let k = 0; k < nb; k++) {
+    const a = Math.floor((k / nb) * n), z = Math.max(a + 1, Math.floor(((k + 1) / nb) * n));
+    let m = 0; for (let i = a; i < z; i++) m = Math.max(m, Math.abs(pk.hi[i]), Math.abs(pk.lo[i]));
+    ms.push(m);
+  }
+  const top = Math.max(...ms) || 1;
+  for (let k = 0; k < nb; k++) {
+    const amp = Math.max(1.5, Math.sqrt(ms[k] / top) * (h * 0.47)), x = k * (bw + gap), f = k / nb;
+    g.fillStyle = f <= heardMax ? col(f) : "#dcdce0";
+    g.beginPath(); g.roundRect ? g.roundRect(x, mid - amp, bw, amp * 2, bw / 2) : g.rect(x, mid - amp, bw, amp * 2); g.fill();
+  }
 }
 function updateCallback() {
   const el = $("#guessCallback");
