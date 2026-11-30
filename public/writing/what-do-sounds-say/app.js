@@ -10,7 +10,7 @@ const clockT = (s) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "
 const dpr = () => window.devicePixelRatio || 1;
 const json = (n) => fetch(`assets/data/${n}.json`).then((r) => r.json());
 
-const C = { blood: "#d03a2f", teal: "#2563a8", gold: "#e0821c", ink: "#111111", muted: "#666666", faint: "#999999", line: "#e4e4e4", card: "#ffffff", dark: "#111111", peach: "#3fb6e8", sage: "#5aa0d8" };
+const C = { blood: "#d03a2f", teal: "#6a2c91", gold: "#e0821c", ink: "#111111", muted: "#666666", faint: "#999999", line: "#e4e4e4", card: "#ffffff", dark: "#111111", peach: "#ff3e6c", sage: "#f4845f" };
 const STAGE = { off: { c: "#8a8a8a", name: "off" }, heat: { c: C.gold, name: "heating" }, boil: { c: C.teal, name: "boiling" } };
 const ENC = {
   dsp_rich: ["Recipe", "dsp"], mn04_as: ["Tagger S", "tag"], mn10_as: ["Tagger M", "tag"], mn20_as: ["Tagger L", "tag"],
@@ -171,6 +171,14 @@ const GUESS = {  // [headline, explanation]; kettle is the one right answer
 let heardMax = 0;
 function buildBlind() {
   drawBlind();
+  const bw = $("#blindWave");
+  if (bw) bw.addEventListener("click", (e) => {
+    const r0 = bw.getBoundingClientRect(), f = Math.min(1, Math.max(0, (e.clientX - r0.left) / r0.width));
+    activeView = "blind";
+    const go = () => { kettle.currentTime = f * kettle.duration; syncKettle(); };
+    if (kettle.readyState >= 1 && kettle.duration) go(); else kettle.addEventListener("loadedmetadata", go, { once: true });
+    if (kettle.paused) kettle.play().catch(() => {});
+  });
   $$("[data-guess]").forEach((b) => b.addEventListener("click", () => {
     S.guess = b.dataset.guess;
     const [big, sub] = GUESS[S.guess];
@@ -205,11 +213,13 @@ function drawBlind() {
     ms.push(m);
   }
   const top = Math.max(...ms) || 1;
+  const pos = activeView === "blind" && kettle.duration ? kettle.currentTime / kettle.duration : -1;
   for (let k = 0; k < nb; k++) {
     const amp = Math.max(1.5, Math.sqrt(ms[k] / top) * (h * 0.47)), x = k * (bw + gap), f = k / nb;
     g.fillStyle = f <= heardMax ? col(f) : "#dcdce0";
     g.beginPath(); g.roundRect ? g.roundRect(x, mid - amp, bw, amp * 2, bw / 2) : g.rect(x, mid - amp, bw, amp * 2); g.fill();
   }
+  if (pos > 0) { g.fillStyle = C.ink; g.fillRect(Math.round(pos * w) - 1, 4, 2, h - 8); }
 }
 function updateCallback() {
   const el = $("#guessCallback");
@@ -258,7 +268,7 @@ function syncKettle() {
   const t = kettle.currentTime || 0, d = kDur(), f = Math.min(1, t / d), playing = !kettle.paused;
   // blind
   $("#blindTime").textContent = `${clock(t)} / ${clock(d)}`;
-  if (f > heardMax && activeView === "blind") { heardMax = f; drawBlind(); }
+  if (activeView === "blind") { if (f > heardMax) heardMax = f; drawBlind(); }
   $$("[data-kettle]").forEach((b) => b.classList.toggle("on", playing && b.dataset.kettle === activeView));
   $$("[data-view]").forEach((v) => {
     const mine = v.dataset.view === activeView;
@@ -670,7 +680,7 @@ async function buildPatches() {
   $$("#patchGoals .tab").forEach((x) => x.classList.remove("on"));
   drawPatches();
 }
-const CODE_COLORS = ["#d03a2f", "#2563a8", "#e0821c", "#3b6ea5", "#7a5aa6", "#b5523b", "#4f8a5b", "#c49a3c", "#5f7f9e", "#8c4f6f", "#6b6b3a", "#38707a"];
+const CODE_COLORS = ["#d03a2f", "#6a2c91", "#e0821c", "#3b6ea5", "#7a5aa6", "#b5523b", "#4f8a5b", "#c49a3c", "#5f7f9e", "#8c4f6f", "#6b6b3a", "#38707a"];
 const PATCH_NOTES = {
   whole: "The kettle's first 24 seconds as a spectrogram, with the click, the heating rumble and the start of the boil.",
   cut: "Cut into a grid. Each square gets flattened into a list of numbers and becomes one token, like a word in a sentence.",
@@ -1076,7 +1086,7 @@ function buildReport() {
     if (!col[3]) return `<td class="rc-n">${v < 1 ? "0" : v.toFixed(v < 10 ? 1 : 0)}</td>`;
     const vals = rows.map((r) => col[2](r[2])).filter((x) => x != null), lo = Math.min(...vals), hi = Math.max(...vals);
     let t = (v - lo) / (hi - lo || 1); if (col[3] === "min") t = 1 - t;
-    const bg = `rgba(37,99,168,${(0.08 + t * 0.72).toFixed(2)})`;
+    const bg = `rgba(106,44,145,${(0.08 + t * 0.72).toFixed(2)})`;
     return `<td class="rc-n" style="background:${bg};color:${t > 0.6 ? "#fff" : C.ink}">${v.toFixed(2)}</td>`;
   };
   $("#report").innerHTML = `<p class="chart-title">The report card</p><div class="table-scroll"><table class="rc"><thead><tr><th>listener</th><th>trained by</th>${cols.map((c) => `<th>${c[0]}<small>${c[1]}</small></th>`).join("")}</tr></thead><tbody>${

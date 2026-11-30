@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/writing/what-a-kettle-knows",
+      "destination": "/writing/what-do-sounds-say/",
+      "permanent": true
+    },
+    {
+      "source": "/writing/what-a-kettle-knows/:path*",
+      "destination": "/writing/what-do-sounds-say/:path*",
+      "permanent": true
+    }
+  ]
+}
