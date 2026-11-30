@@ -855,10 +855,10 @@ const REAL_NOTES = {
   USAD: "USAD also draws the heating flowing into the boil, packs pouring tightly at one edge, and spreads the spoon sounds along the top.",
 };
 const SELF_NOTES = {
-  spectrogram: "Blocks that follow the sound, one while the boil is loudest and another once the roar dulls and the kettle switches off.",
-  EAT: "A grid, not blocks. Moments that sit at the same spot in their ten-second chunk look alike, whatever is playing.",
-  Dasheng: "The same grid, fainter, with diagonal stripes every ten seconds for the same reason.",
-  USAD: "Big blocks every thirty seconds, the size of the chunks USAD was fed. Inside each block the effect is weak.",
+  spectrogram: "One bright square while the kettle boils loudly, and a second once the boil dies down.",
+  EAT: "A grid. Moments ten seconds apart look alike to EAT, because they sit at the same position in their chunk.",
+  Dasheng: "The same grid, fainter.",
+  USAD: "Squares thirty seconds wide, the length of the chunks USAD was given.",
 };
 async function buildReal() {
   RM.d = await json("real_models");
@@ -1099,8 +1099,9 @@ function drawSelf() {
   g.beginPath(); g.moveTo(x, SS_STRIP); g.lineTo(x, y - 6); g.moveTo(SS_STRIP, y); g.lineTo(x - 6, y); g.stroke(); g.globalAlpha = 1;
   g.beginPath(); g.arc(x, y, 5, 0, 7); g.stroke();
   const j = Math.min(n - 1, Math.floor((pick[0] / dur) * n)), i = Math.min(n - 1, Math.floor((pick[1] / dur) * n));
-  const who = RM.self === "spectrogram" ? "In the raw spectrogram" : `To ${RM.self}`;
-  $("#selfNote").innerHTML = `<b>${who}, ${clock(pick[0])} and ${clock(pick[1])} are ${ssWord(M.raw[i * n + j] / 255)}.</b> ${esc(SELF_NOTES[RM.self])}`;
+  const who = RM.self === "spectrogram" ? "" : `To ${RM.self}, `;
+  const pair = `${clock(pick[0])} and ${clock(pick[1])} sound ${ssWord(M.raw[i * n + j] / 255)}.`;
+  $("#selfNote").innerHTML = `${esc(SELF_NOTES[RM.self])} <b>${who ? who + pair : pair.charAt(0).toUpperCase() + pair.slice(1)}</b>`;
 }
 function wireSelfHover() {
   const cv = $("#selfCanvas"); if (!cv || cv.dataset.hover) return; cv.dataset.hover = 1;
