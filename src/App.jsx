@@ -23,12 +23,12 @@ const awards = [
 
 const reading = [
   { title: 'The Alchemist', author: 'Paulo Coelho', cover: '/books/alchemist.jpg' },
+  { title: 'The Picture of Dorian Gray', author: 'Oscar Wilde', cover: '/books/dorian-gray.jpg' },
   { title: 'Kafka on the Shore', author: 'Haruki Murakami', cover: '/books/kafka-shore.jpg' },
   { title: 'The Count of Monte Cristo', author: 'Alexandre Dumas', cover: '/books/monte-cristo.jpg' },
   { title: 'The Kite Runner', author: 'Khaled Hosseini', cover: '/books/kite-runner.jpg' },
   { title: 'Down and Out in Paris and London', author: 'George Orwell', cover: '/books/down-and-out.jpg' },
   { title: 'King Lear', author: 'William Shakespeare', cover: '/books/king-lear.jpg' },
-  { title: 'The Picture of Dorian Gray', author: 'Oscar Wilde', cover: '/books/dorian-gray.jpg' },
   { title: 'Life 3.0', author: 'Max Tegmark', cover: '/books/life-3.jpg' },
   { title: 'Twenty Thousand Leagues Under the Sea', author: 'Jules Verne', cover: '/books/20000-leagues.jpg' },
 ];
@@ -84,7 +84,6 @@ const NavLink = ({ href, children }) => (
   </a>
 );
 
-const statusFor = (p) => (p.status || (p.projectLink ? 'Live' : 'Source'));
 
 const ReadingCarousel = () => {
   const [idx, setIdx] = useState(0);
@@ -140,7 +139,6 @@ const ProjectCard = ({ p }) => {
       )}
       <div className={`${p.image ? 'mt-3' : ''} flex items-baseline justify-between gap-2`}>
         <h3 className="font-display font-semibold text-lg leading-tight group-hover:text-blood transition-colors">{p.title}</h3>
-        <span className="font-mono text-[11px] text-muted shrink-0">{statusFor(p)}</span>
       </div>
       <p className="mt-1.5 text-[14px] leading-snug text-ink/75">{p.blurb}</p>
     </Wrap>
@@ -204,7 +202,7 @@ const App = () => (
             className="w-full h-16 object-cover rounded-lg" />
           <div className="mt-3 flex items-baseline justify-between gap-2">
             <h3 className="font-display font-semibold text-lg leading-tight group-hover:text-blood transition-colors">What Do Sounds Say?</h3>
-            <span className="font-mono text-[11px] text-muted shrink-0">Article · Nov 2026</span>
+            <span className="font-mono text-[11px] text-muted shrink-0">Nov 2026</span>
           </div>
           <p className="mt-1.5 text-[14px] leading-snug text-ink/75">An exploration into why LLMs suck at hearing.</p>
         </a>
