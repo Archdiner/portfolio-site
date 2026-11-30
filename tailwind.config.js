@@ -7,10 +7,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        // Matches /writing: Source Serif 4 for text, Hanken Grotesk for meta.
-        display: ['"Source Serif 4"', 'Georgia', 'serif'],
-        sans: ['"Source Serif 4"', 'Georgia', 'serif'],
-        mono: ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],
+        // Iowan Old Style (built into Apple devices); Charis SIL from Google Fonts elsewhere.
+        display: ['"Iowan Old Style"', '"Iowan Old Style BT"', '"Charis SIL"', 'Georgia', 'serif'],
+        sans: ['"Iowan Old Style"', '"Iowan Old Style BT"', '"Charis SIL"', 'Georgia', 'serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
         paper: '#ffffff',   // white, as on /writing
