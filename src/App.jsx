@@ -206,7 +206,7 @@ const App = () => (
             <h3 className="font-display font-semibold text-lg leading-tight group-hover:text-blood transition-colors">What Do Sounds Say?</h3>
             <span className="font-mono text-[11px] text-muted shrink-0">Article · Nov 2026</span>
           </div>
-          <p className="mt-1.5 text-[14px] leading-snug text-ink/75">I tried to teach a computer to listen to a kitchen the way we do.</p>
+          <p className="mt-1.5 text-[14px] leading-snug text-ink/75">An exploration into why LLMs suck at hearing.</p>
         </a>
         <div className="grid sm:grid-cols-2 gap-x-8 gap-y-9 sm:gap-y-10">
           {projects.map((p, i) => <ProjectCard key={i} p={p} />)}
