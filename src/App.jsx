@@ -199,6 +199,15 @@ const App = () => (
       {/* Work */}
       <section className="py-10">
         <SectionHead title="Selected work" id="work" />
+        <a href="/writing/what-do-sounds-say/" className="group block mb-10">
+          <img src="/writing/what-do-sounds-say/assets/kettle-spec.jpg" alt="" width="1120" height="160"
+            className="w-full h-16 object-cover rounded-lg" />
+          <div className="mt-3 flex items-baseline justify-between gap-2">
+            <h3 className="font-display font-semibold text-lg leading-tight group-hover:text-blood transition-colors">What Do Sounds Say?</h3>
+            <span className="font-mono text-[11px] text-muted shrink-0">Article · Nov 2026</span>
+          </div>
+          <p className="mt-1.5 text-[14px] leading-snug text-ink/75">I tried to teach a computer to listen to a kitchen the way we do.</p>
+        </a>
         <div className="grid sm:grid-cols-2 gap-x-8 gap-y-9 sm:gap-y-10">
           {projects.map((p, i) => <ProjectCard key={i} p={p} />)}
         </div>
