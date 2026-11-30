@@ -33,24 +33,24 @@
   <div class="blind" id="blind">
     <div class="blind-top">
       <button class="play big" data-kettle="blind" aria-label="Play the mystery recording"><span class="play-icon"></span></button>
-      <div>
-        <div class="mono dim">mystery recording</div>
-        <div class="blind-time mono" id="blindTime">0:00 / 1:50</div>
+      <div class="blind-head">
+        <p class="blind-title">Mystery recording</p>
+        <p class="blind-hint">Press play, listen, then guess</p>
       </div>
+      <div class="blind-time" id="blindTime">0:00 / 1:50</div>
     </div>
-    <div class="wave-box blind-box"><canvas id="blindWave" height="120" aria-label="Waveform, drawn as the recording plays"></canvas><div class="pins" id="blindPins" hidden></div></div>
+    <div class="wave-box blind-box"><canvas id="blindWave" height="96" aria-label="Waveform, filling in as the recording plays"></canvas><div class="pins" id="blindPins" hidden></div></div>
     <div class="guess" id="guess">
       <p class="guess-q">What do you think it is?</p>
       <div class="guess-opts">
         <button data-guess="vacuum">A vacuum cleaner</button>
-        <button data-guess="tea">Someone making tea</button>
-        <button data-guess="rain">Rain on a window</button>
-        <button data-guess="coffee">A coffee machine</button>
+        <button data-guess="kettle">An electric kettle</button>
+        <button data-guess="hairdryer">A hairdryer</button>
+        <button data-guess="washer">A washing machine</button>
       </div>
     </div>
     <div class="reveal" id="reveal" hidden>
-      <p class="reveal-tag mono" id="revealTag"></p>
-      <p class="reveal-big">It's an electric kettle.</p>
+      <p class="reveal-big" id="revealBig"></p>
       <p class="reveal-sub" id="revealSub"></p>
     </div>
   </div>
@@ -156,7 +156,7 @@
 </figure>
 
 <section class="col">
-  <p>There are 2 key facts about transformers I want to clarify that we will make use of throughout this post. First, every token can look at every other token (this is called <a href="https://en.wikipedia.org/wiki/Attention_(machine_learning)">attention</a>), which is how a patch of boil can tell it belongs to a long roar and not a one-off crackle. Second, attention ignores order, so we also stamp each token with an additional number which tells the model where in sequence it sits (sort of like a page number). </p>
+  <p>There are 2 key facts about transformers I want to clarify that we will make use of throughout this post. First, every token can look at every other token (this is called <a href="https://en.wikipedia.org/wiki/Attention_(machine_learning)">attention</a>), which is how a part of boiling audio can tell it belongs to a long roar and not a one off crackle. Second, attention ignores order, so we also stamp each token with an additional number which tells the model where in sequence it sits (sort of like a page number). </p>
   <h2>Where the models come from</h2>
   <p>Now that we’ve covered the prelude, how do we actually train a model to hear a kettle? The obvious way is to train a model from scratch on recordings labelled "kettle". That, however, needs thousands of recordings with every sound marked from start to finish, and it is extremely hard to find reliable, curated data for the vast number of sounds that are out there we’d want to interpret.</p>
   <p>So instead, audio models are usually trained in two stages. First, a large general model trains on millions of unlabelled clips with <a href="https://en.wikipedia.org/wiki/Self-supervised_learning">self-supervised learning</a>. It takes a spectrogram, hides most of the patches, guesses what was originally in these patches, compares with a source of truth and uses the difference between its prediction and the truth to improve itself over the training process. This teaches it to recognize and understand sound quite well. Then a much smaller labelled dataset adapts it to a specific task. Unlabelled audio is easy to get, so this is now the standard recipe for training audio models.</p>
