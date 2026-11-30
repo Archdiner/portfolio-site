@@ -470,3 +470,33 @@ figure.wide{max-width:var(--col)}
   .blind-title{font-size:18px}
   .blind-top{gap:14px}
 }
+
+/* ---------------------------------------------------------------- one visual language for every figure
+   light cards, black controls, one waveform colour, colour only where it carries meaning */
+.card,.blind{border-radius:12px!important}
+.card{padding:22px 24px;border-color:var(--line);background:#fff}
+.player-top{margin-bottom:16px}
+.ph{background:var(--ink)}
+.row-track .ph{background:var(--ink)}
+input[type=range]{accent-color:var(--ink)}
+.zoom-controls input,.tiny .player-top input{accent-color:var(--ink)}
+.zoom-read{font:400 14px var(--sans);color:var(--muted)}
+.chart-title{font:600 15px var(--sans);color:var(--ink)}
+/* final player: the diary, written as the kettle plays */
+.log{margin:18px 0 0;min-height:0;font:400 14.5px/1.5 var(--code)}
+.log li{border-bottom:1px solid var(--line);padding:9px 0;animation:none;transition:opacity .4s,color .4s}
+.log li time{color:var(--muted);width:72px}
+.log li.todo{opacity:.28}
+.log li.done{opacity:1}
+.log li.sum{color:var(--ink);border-bottom:0;font-family:var(--sans)}
+/* the five-step path: same palette as the figures it summarises */
+.plan-k{color:var(--muted)}
+.plan-wave path{stroke:#45454d}
+.plan-spec i{background:linear-gradient(to top,#3b0f70,#de4968,#fe9f6d)}
+.plan-spec i:nth-child(2){background:#45454d}
+.plan-grid i{background:linear-gradient(135deg,#8c2981,#fe9f6d)}
+.plan-grid i.m{background:#2a2a2e}
+.plan-model{border:1.5px solid var(--ink);color:var(--ink)}
+.plan-tags span{background:#f1f1f3;color:var(--ink)}
+.plan-d{font-size:13.5px}
+@media (max-width:640px){.card{padding:16px}}

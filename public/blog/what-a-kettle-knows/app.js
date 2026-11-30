@@ -110,6 +110,7 @@ function sizeCanvas(cv) {
   const g = cv.getContext("2d"); g.setTransform(dpr(), 0, 0, dpr(), 0, 0);
   return { g, w, h };
 }
+const WAVE = "#45454d";  // one waveform colour for the whole post
 function drawWave(cv, peaks, { color = C.blood, bg = C.card, upto = 1, ghost = null } = {}) {
   const { g, w, h } = sizeCanvas(cv);
   g.fillStyle = bg; g.fillRect(0, 0, w, h);
@@ -155,7 +156,7 @@ function drawSpec(cv, spec, playFrac = null) {
   g.imageSmoothingEnabled = true;
   g.drawImage(specImage(spec), 0, 0, w, h);
   if (playFrac != null) {
-    g.fillStyle = C.peach; g.fillRect(playFrac * w - 1, 0, 2, h);
+    g.fillStyle = "#fff"; g.fillRect(playFrac * w - 1, 0, 2, h);
   }
 }
 function svg(w, h, body, label) { return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">${body}</svg>`; }
@@ -247,7 +248,7 @@ function buildKettleViews() {
 function drawKettleViews() {
   $$("[data-view]").forEach((v) => {
     const isDark = v.classList.contains("dark");
-    $$(".kwave", v).forEach((cv) => drawWave(cv, S.k.peaks, { color: isDark ? C.sage : C.blood, bg: isDark ? C.dark : C.card }));
+    $$(".kwave", v).forEach((cv) => drawWave(cv, S.k.peaks, { color: WAVE, bg: C.card }));
     $$(".kspec", v).forEach((cv) => drawSpec(cv, S.k.spec));
   });
 }
@@ -275,13 +276,11 @@ function syncKettle() {
 }
 function drawLog(t) {
   const el = $("#log"); if (!el) return;
-  const done = LOG.filter(([lt]) => t >= lt);
-  const key = done.length + (t >= 99 ? "s" : "");
+  const key = LOG.filter(([lt]) => t >= lt).length + (t >= 99 ? "s" : "");
   if (el.dataset.key === key) return;
   el.dataset.key = key;
-  if (!done.length) { el.innerHTML = `<li class="wait">press play: entries appear as they happen</li>`; return; }
-  el.innerHTML = done.map(([lt, l]) => `<li><time>${clockT(lt)}</time><span>${l}</span></li>`).join("") +
-    (t >= 99 ? `<li class="sum"><time></time><span>boiled for 86.3 s · on for 96.3 s in total · switched on once</span></li>` : "");
+  el.innerHTML = LOG.map(([lt, l]) => `<li class="${t >= lt ? "done" : "todo"}"><time>${clockT(lt)}</time><span>${l}</span></li>`).join("") +
+    `<li class="sum ${t >= 99 ? "done" : "todo"}"><time></time><span>boiled for 86.3 s · on for 96.3 s in total · switched on once</span></li>`;
 }
 
 /* ------------------------------------------------------------------ zoom */
@@ -322,7 +321,7 @@ function drawZoom() {
   const ov = $("#zoomOverview");
   drawWave(ov, S.k.peaks, { color: "#c6c6c6", bg: C.card });
   const g0 = ov.getContext("2d"), w0 = ov.clientWidth, h0 = ov.clientHeight;
-  g0.fillStyle = "rgba(208,58,47,.18)"; g0.strokeStyle = C.blood; g0.lineWidth = 1.5;
+  g0.fillStyle = "rgba(0,0,0,.06)"; g0.strokeStyle = "#45454d"; g0.lineWidth = 1.5;
   const x0 = (a / D) * w0, ww = Math.max(3, (span / D) * w0);
   g0.fillRect(x0, 0, ww, h0); g0.strokeRect(x0 + 0.5, 0.5, ww - 1, h0 - 1);
   // main
@@ -334,7 +333,7 @@ function drawZoom() {
     // peaks only
     const P = S.k.peaks, N = P.hi.length;
     const i0 = Math.floor((a / D) * N), i1 = Math.ceil((b / D) * N);
-    g.fillStyle = C.blood;
+    g.fillStyle = WAVE;
     for (let i = i0; i < i1; i++) {
       const x = ((i - i0) / (i1 - i0)) * w, y1 = mid + (P.lo[i] / 127) * amp, y2 = mid + (P.hi[i] / 127) * amp;
       g.fillRect(x, Math.min(y1, y2), Math.max(1, w / (i1 - i0)), Math.max(1, Math.abs(y2 - y1)));
@@ -345,7 +344,7 @@ function drawZoom() {
     for (let i = s0; i < s1; i += Math.max(1, Math.floor(n / 4000))) peak = Math.max(peak, Math.abs(samples[i]));
     const scale = amp / Math.max(0.02, peak);
     if (n > w * 1.5) {
-      g.fillStyle = C.blood;
+      g.fillStyle = WAVE;
       for (let px = 0; px < w; px++) {
         const i0 = s0 + Math.floor((px / w) * n), i1 = s0 + Math.floor(((px + 1) / w) * n);
         let lo = 1, hi = -1;
@@ -354,11 +353,11 @@ function drawZoom() {
         g.fillRect(px, mid - hi * scale, 1, Math.max(1, (hi - lo) * scale));
       }
     } else {
-      g.strokeStyle = "rgba(208,58,47,.45)"; g.lineWidth = 1.2; g.beginPath();
+      g.strokeStyle = "rgba(69,69,77,.5)"; g.lineWidth = 1.2; g.beginPath();
       for (let i = s0; i < s1; i++) { const x = ((i - s0) / n) * w, y = mid - samples[i] * scale; i === s0 ? g.moveTo(x, y) : g.lineTo(x, y); }
       g.stroke();
       if (n < w / 3) {
-        g.fillStyle = C.blood;
+        g.fillStyle = WAVE;
         for (let i = s0; i < s1; i++) {
           const x = ((i - s0) / n) * w, y = mid - samples[i] * scale;
           g.strokeStyle = "rgba(208,58,47,.25)"; g.beginPath(); g.moveTo(x, mid); g.lineTo(x, y); g.stroke();
@@ -511,16 +510,16 @@ function buildBounce() {
 }
 function drawBounce() {
   const c = S.clips.bouncing_ball, cv = $("#bounceWave");
-  drawWave(cv, c.peaks, { color: C.blood, bg: C.card });
+  drawWave(cv, c.peaks, { color: WAVE, bg: C.card });
   if (!bounceShown) return;
   const g = cv.getContext("2d"), w = cv.clientWidth, h = cv.clientHeight;
   const xs = S.bounce.onsets.map((t) => (t / c.duration) * w), lastX = xs[xs.length - 1];
   let prev = -99;
   xs.forEach((x, i) => {
-    g.strokeStyle = C.teal; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, 14); g.lineTo(x, h); g.stroke();
+    g.strokeStyle = C.gold; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, 14); g.lineTo(x, h); g.stroke();
     const isLast = i === xs.length - 1;
     if (isLast || (x - prev > 16 && lastX - x > 16)) {
-      g.fillStyle = C.teal; g.font = "600 11px 'Hanken Grotesk'"; g.textAlign = "center"; g.fillText(i + 1, Math.max(5, x), 11); prev = x;
+      g.fillStyle = C.gold; g.font = "600 11px 'Hanken Grotesk'"; g.textAlign = "center"; g.fillText(i + 1, Math.max(5, x), 11); prev = x;
     }
   });
 }
