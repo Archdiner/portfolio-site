@@ -203,7 +203,6 @@
 </figure>
 
 <section class="col">
-  <p id="guessCallback">A light switch, then running water, then a coffee machine, and then, for most of the boil… a vacuum cleaner.</p>
   <p>I was fairly happy with this. Fine-tuned EAT can only choose from fifteen labels, so it picks the nearest option for each part of the recording. It did split the recording into the right parts. "Light switch" lands at 2.7 seconds, when the kettle clicks on. "Running water" and "coffee machine" cover the heating, which does sound like water being churned. For the boil, the closest of its fifteen sounds is indeed a vacuum cleaner.</p>
   <p>There were some problems this test flagged though. After about 53 seconds it stops reporting anything, though the kettle boils for another 45. Nothing in its output links the click at the start to the end of the boil, or says that one appliance was on the whole time.</p>
   <h2>Counting</h2>
@@ -297,7 +296,6 @@
   <p>First, I had a sound-recognition model listen continuously and keep a <em>diary</em>, a list of entries that each say what was going on and from when to when. For our kettle example, the model’s diary has three entries. It was on and heating from 0:02.7 to 0:12.7, on and boiling from 0:12.7 to 1:39.0, and then off. A new entry is written only when something changes, and short flickers are smoothed out, so one long boil is one entry and not thirty.<sup><a href="#fn9" id="r9">9</a></sup></p>
   <p>Second, I had questions answered using the diary entries rather than the audio itself. "How long did it boil?" becomes the end of the boiling entry minus its start.</p>
   <p>This seems quite trivial but does work very well.</p>
-  <p>This isn't my idea. In audio it's close to sound event detection, which means finding each sound along with its start and end time, and which has had a yearly challenge, <a href="https://dcase.community/">DCASE</a>, for about a decade. I added the smoothing and a way to query the result. In video, <a href="https://arxiv.org/abs/2204.00598">Socratic Models</a> (2022) turned first-person footage into a text log and answered questions by reading it, and <a href="https://arxiv.org/abs/2602.14612">a 2026 paper</a> does the same with long audio recordings. You can ask the kettle's diary some questions below.</p>
 </section>
 
 <figure class="wide">
@@ -377,34 +375,14 @@ how_long(kettle_diary, "boiling")   # 86.3 seconds</pre>
 
 <section class="col reading">
   <h3>Further reading</h3>
-  <p>Here are the papers and datasets behind this post if you want to go deeper. It's not a survey of the field, just the things I actually used or leaned on.</p>
+  <p>If you want to go further, these are the six I'd start with.</p>
   <ul>
-    <li><b>Volhejn, 2025.</b> <a href="https://kyutai.org/codec-explainer/">Neural audio codecs: how to get audio into LLMs</a>. The other half of this story: how to turn audio into tokens a language model can continue. This post is about hearing and remembering; that one is about speaking.</li>
-    <li><b>Dosovitskiy et al., 2020.</b> An image is worth 16x16 words: transformers for image recognition at scale. Where cutting pictures into patches comes from.</li>
-    <li><b>Gong, Chung &amp; Glass, 2021.</b> AST: Audio Spectrogram Transformer. The same patch trick applied to spectrograms.</li>
-    <li><b>Huang et al., 2022.</b> Masked autoencoders that listen. Hide most of the patches and redraw them: the idea behind Dasheng.</li>
-    <li><b>Baevski et al., 2022.</b> Efficient self-supervised learning with contextualized target representations for vision, speech and language (data2vec 2.0). The "match the teacher" recipe that EAT builds on.</li>
-    <li><b>Koutini et al., 2021.</b> Efficient training of audio transformers with patchout (PaSST). The big transformer the small AudioSet taggers learn to copy.</li>
-    <li><b>Gemmeke et al., 2017.</b> Audio Set: an ontology and human-labeled dataset for audio events. Two million YouTube clips with sound labels, which is what the small taggers learned from.</li>
-    <li><b>Schmid, Koutini &amp; Widmer, 2023.</b> Efficient large-scale audio tagging via transformer-to-CNN knowledge distillation. The compact taggers (mn04, mn10, mn20) in the charts.</li>
-    <li><b>Chen et al., 2022.</b> BEATs: audio pre-training with acoustic tokenizers. One of the large general models, and the one that writes the diary in the week-long test.</li>
-    <li><b>Chen et al., 2024.</b> EAT: self-supervised pre-training with efficient audio transformer. The model that hears every tap as nearly the same, and the one I fine-tune in this post.</li>
-    <li><b>Dinkel et al., 2024.</b> Scaling up masked audio encoder learning for general audio classification. Dasheng. (Its 0.74 emotion score in these posts is from my own test on acted voices, not from this paper.)</li>
-    <li><b>Goel et al., 2025.</b> Audio Flamingo 3: advancing audio intelligence with fully open large audio language models. The big model we asked about the week.</li>
+    <li><b>Chen et al., 2024.</b> EAT: self-supervised pre-training with efficient audio transformer. The general model I fine-tune in this post.</li>
     <li><b>Dekkers et al., 2017.</b> The SINS database for detection of daily activities in a home environment using an acoustic sensor network. The week in one home.</li>
-    <li><b>Radford et al., 2022.</b> Robust speech recognition via large-scale weak supervision. Whisper.</li>
-    <li><b>Fitzgerald, 2010.</b> Harmonic/percussive separation using median filtering. The smooth-and-sharp trick.</li>
-    <li><b>Rabiner, 1989.</b> A tutorial on hidden Markov models and selected applications in speech recognition. Still the friendliest introduction to the Viterbi smoothing behind the diary.</li>
-    <li><b>Huh et al., 2023.</b> EPIC-SOUNDS: a large-scale dataset of actions that sound. The kitchen recordings behind the short-events results.</li>
-    <li><b>Cao et al., 2014.</b> CREMA-D: crowd-sourced emotional multimodal actors dataset. The acted voices behind the emotion scores in the appendix.</li>
-    <li><b>Mesaros, Heittola &amp; Virtanen, 2016.</b> Metrics for polyphonic sound event detection. How the sound event detection field scores "what happened, and when".</li>
-    <li><b>Bilen et al., 2020.</b> A framework for the robust evaluation of sound event detection (PSDS). The field's main metric today.</li>
-    <li><b>Koenecke et al., 2024.</b> Careless Whisper: speech-to-text hallucination harms. Whisper's invented sentences, studied properly.</li>
-    <li><b>Thinking Machines Lab, 2026.</b> <a href="https://huggingface.co/blog/thinkingmachines-inkling">Inkling</a>. The open audio-capable model I tested most, alongside its smaller sibling, Inkling-Small.</li>
-    <li><b>Gong et al., 2023.</b> <a href="https://arxiv.org/abs/2307.03183">Whisper-AT: noise-robust automatic speech recognizers are also strong general audio event taggers</a>. Whisper, trained only on speech, still carries rich information about background sounds.</li>
+    <li><b>Dai et al., 2026.</b> <a href="https://arxiv.org/abs/2609.01542">TAG-Bench: benchmarking temporal audio grounding in large audio language models</a>. Twenty-one systems asked when sounds happen. On queries where a sound occurs more than once, the best gets the count right only 13.2% of the time. Independent evidence for the counting problem.</li>
     <li><b>Jo et al., 2026.</b> <a href="https://arxiv.org/abs/2609.05871">Where does the sound go? Tracing acoustic information loss in audio-conditioned LLMs</a>. Sound information survives deep inside audio-language models even when their answers miss it.</li>
-    <li><b>Bain et al., 2023.</b> WhisperX: time-accurate speech transcription of long-form audio. Puts a voice detector in front of Whisper, as I did.</li>
-    <li><b>Huang et al., 2026.</b> <a href="https://arxiv.org/abs/2608.26431">LongAudioSpan</a>. Finds that perception, especially of timing, gets harder as recordings get longer.</li>
+    <li><b>Hegde et al., 2026.</b> <a href="https://arxiv.org/abs/2602.14612">Event-grounded question answering over long audio via structured retrieval</a>. The audio version: long recordings become timestamped events in a database, with smart-home monitoring as a target use. The closest thing to this post's diary.</li>
+    <li><b>Sutton, 2019.</b> <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">The bitter lesson</a>. Why a diary format designed by a person is probably a stepping stone, not the destination.</li>
   </ul>
   <p>On writing things down instead of remembering:</p>
   <ul>
