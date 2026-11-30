@@ -502,7 +502,7 @@ input[type=range]{accent-color:var(--ink)}
 @media (max-width:640px){.card{padding:16px}}
 
 /* warm paper, white cards, and spacing instead of rules */
-:root{--paper:#f7f2ea;--line:#e8e1d6}
+:root{--paper:#ffffff;--line:#e4e4e4}
 body{background:var(--paper)}
 ::selection{background:#f9d3c4;color:#111}
 #blindWave{cursor:pointer}
