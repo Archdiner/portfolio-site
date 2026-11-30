@@ -119,7 +119,7 @@
 </section>
 
 <figure class="wide">
-  <div class="player card dark" data-view="spec">
+  <div class="player card" data-view="spec">
     <div class="player-top">
       <button class="play" data-kettle="spec" aria-label="Play the kettle"><span class="play-icon"></span></button>
       <span class="mono dim" data-time></span>
@@ -208,7 +208,8 @@
   <h2>Counting</h2>
   <p>Losing the boil halfway through is a failure on the model to keep track of state, and what changes over time. Counting is the same problem in another form, and a lot of what you'd want to know about audio can actually be reduced to a form of count. How many times did the kettle boil today? How many times did someone open the fridge? How long was my stove on for?</p>
   <p>A home is full of sounds that aren't in any labelled dataset, so for the counting test I dropped the fine-tuned labels and went back to the general models. Those can be given an example of a sound instead of its name.</p>
-  <p>To run the test I did the following: Take a two-second example of the sound and average the model's output over it into a single summary. Then slide that summary along the recording and count the places where it matches.<sup><a href="#n1" id="rn1">1</a></sup> You can see this same idea on the raw waveform of a bouncing ball.</p>
+  <p>Here's how the counting test works. A general model turns every short moment of audio into a list of numbers that describes how that moment sounds. To count a sound, I take a two-second example of it and average the model's lists over those two seconds into one summary of what the sound is like. Then I compare that summary with every moment of the recording. The result is a score over time for how much each moment sounds like the example.<sup><a href="#n1" id="rn1">1</a></sup></p>
+  <p>No labels are involved, and nothing new is trained. If the sound repeats, the score should jump each time it comes back, so counting those jumps (the peaks) gives the count. You can see the idea on the raw waveform of a bouncing ball below, where the first bounce is slid along the recording.</p>
 </section>
 
 <figure class="wide">
@@ -234,7 +235,7 @@
 
 <section class="col">
   <p>On a clean recording, matching the raw waveform works almost perfectly. Each bounce lines up with the first one and makes a sharp peak.</p>
-  <p>So I ran the same test with each model on 100 short recordings of a repeating sound, tuning on the first 50 and scoring the last 50. Lining up waveforms scored 0.94, where 1 is perfect. No model scored above 0.14, which is close to guessing, and the 90-million-parameter models did no better than one a hundred times smaller. For a while I concluded that the models couldn't count. Most of the problem turned out to be though with how I was counting.</p>
+  <p>So I ran the same test with each model on 100 short recordings of a repeating sound, tuning on the first 50 and scoring the last 50. Lining up waveforms scored 0.94, where 1 is perfect. No model scored above 0.14, which is close to guessing, and the 90-million-parameter models did no better than one a hundred times smaller. For a while I concluded that the models couldn't count. Most of the problem turned out to be with how I was counting.</p>
   <h2>Why the count failed</h2>
   <p>Here's a small re-creation that shows what went wrong. The audio used is a mug being tapped six times overlapping our kettle boiling audio.</p>
 </section>
@@ -336,7 +337,7 @@ how_long(kettle_diary, "boiling")   # 86.3 seconds</pre>
 </section>
 
 <figure class="wide">
-  <div class="player card dark" data-view="final">
+  <div class="player card" data-view="final">
     <div class="player-top">
       <button class="play" data-kettle="final" aria-label="Play the kettle"><span class="play-icon"></span></button>
       <span class="mono dim" data-time></span>
