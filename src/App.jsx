@@ -6,10 +6,10 @@ import repoMeta from './data/repo-meta.json';
 // --- content --------------------------------------------------------------
 
 const careerTimeline = [
-  { year: 'Jun 2026 – Present', role: 'Founder & CTO', company: 'Zybit', logo: '/logos/zybit.png', mark: 'Z', companyUrl: 'https://getzybit.com', desc: <>Voice AI for dentists, live in 3 clinics. Part of <a href="https://www.elabstartup.com/2027-companies/" target="_blank" rel="noopener noreferrer" className="text-blood link-ul">eLab</a> F26</> },
-  { year: 'Sep 2025 – Present', role: 'Vice President', company: 'Generative AI at Cornell', logo: '/logos/genai.ico', mark: 'GA', companyUrl: 'https://cornellgenai.dev', desc: 'Leading LLM projects.' },
+  { year: 'Jun 2026 – Present', role: 'Founder & CTO', company: 'Zybit', logo: '/logos/zybit.svg', mark: 'Z', companyUrl: 'https://getzybit.com', desc: <>Voice AI for dentists, live in 3 clinics. Part of <a href="https://www.elabstartup.com/2027-companies/" target="_blank" rel="noopener noreferrer" className="text-blood link-ul">eLab</a> F26</> },
+  { year: 'Sep 2025 – Present', role: 'Vice President', company: 'Generative AI at Cornell', logo: '/logos/genai.svg', mark: 'GA', companyUrl: 'https://cornellgenai.dev', desc: 'Leading LLM projects.' },
   { year: 'Sep 2025 – Present', role: 'Engineering Subteam', company: 'Cornell Blockchain', logo: '/logos/cornellblockchain.png', mark: 'CB', companyUrl: 'https://cornellblockchain.org', desc: 'Building on-chain projects.' },
-  { year: 'Dec 2025 – Jul 2026', role: 'Student Ambassador', company: 'Akash Network', logo: '/logos/akash.ico', mark: 'AK', companyUrl: 'https://akash.network', desc: 'Researching decentralized compute.' },
+  { year: 'Dec 2025 – Jul 2026', role: 'Student Ambassador', company: 'Akash Network', logo: '/logos/akash.svg', mark: 'AK', companyUrl: 'https://akash.network', desc: 'Researching decentralized compute.' },
   { year: 'Jun – Jul 2024', role: 'AI Engineer Intern', company: 'RIIG / HOOTL', logo: '/logos/riig.png', mark: 'R', companyUrl: 'https://www.riigtech.com', desc: 'Built AI for financial regulation.' },
 ];
 
@@ -59,16 +59,13 @@ const CONTACTS = [
   { label: 'X', href: 'https://x.com/carne_asado' },
 ];
 
+// Logos sit bare, app-icon style: each file carries its own tile or transparent mark.
 const OrgLogo = ({ logo, mark }) => {
   const [failed, setFailed] = useState(false);
   if (failed || !logo) {
-    return <div className="w-9 h-9 shrink-0 bg-faint border border-line flex items-center justify-center font-mono text-[11px] font-semibold text-blood">{mark}</div>;
+    return <div className="w-11 h-11 shrink-0 rounded-[10px] bg-faint border border-line flex items-center justify-center font-mono text-[12px] font-semibold text-blood">{mark}</div>;
   }
-  return (
-    <div className="w-9 h-9 shrink-0 bg-white border border-line flex items-center justify-center overflow-hidden">
-      <img src={logo} alt="" className="w-6 h-6 object-contain" onError={() => setFailed(true)} />
-    </div>
-  );
+  return <img src={logo} alt="" className="w-11 h-11 shrink-0 rounded-[10px] object-contain" onError={() => setFailed(true)} />;
 };
 
 const SectionHead = ({ title, id }) => (
@@ -255,16 +252,18 @@ const App = () => (
         <SectionHead title="Where I've worked" id="experience" />
         <div className="space-y-7">
           {careerTimeline.map((item, i) => (
-            <div key={i} className="grid grid-cols-[auto,1fr] sm:grid-cols-[9.5rem,auto,1fr] gap-x-4 gap-y-1 items-start">
-              <span className="hidden sm:block font-mono text-[11px] text-muted pt-1 tabular-nums whitespace-nowrap">{item.year}</span>
-              <OrgLogo logo={item.logo} mark={item.mark} />
-              <div className="flex-1">
-                <div className="flex items-baseline justify-between gap-3 flex-wrap">
-                  <h3 className="font-semibold text-[16px]">{item.role}</h3>
-                  <span className="sm:hidden font-mono text-xs text-muted">{item.year}</span>
+            <div key={i} className="flex items-start gap-4">
+              <a href={item.companyUrl} target="_blank" rel="noopener noreferrer" className="shrink-0" aria-label={item.company}>
+                <OrgLogo logo={item.logo} mark={item.mark} />
+              </a>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-baseline justify-between gap-4">
+                  <a href={item.companyUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[17px] leading-tight hover:text-blood transition-colors">{item.company}</a>
+                  <span className="hidden sm:block font-mono text-[11px] text-muted tabular-nums whitespace-nowrap">{item.year}</span>
                 </div>
-                <a href={item.companyUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-blood link-ul">{item.company}</a>
-                <p className="text-[14px] text-ink/70 mt-1 leading-relaxed">{item.desc}</p>
+                <p className="text-[15px] text-ink/70 leading-snug mt-0.5">{item.role}</p>
+                <p className="sm:hidden font-mono text-[11px] text-muted mt-1">{item.year}</p>
+                <p className="text-[13.5px] text-ink/55 mt-1 leading-relaxed">{item.desc}</p>
               </div>
             </div>
           ))}
