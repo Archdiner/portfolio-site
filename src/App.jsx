@@ -122,31 +122,61 @@ const ReadingCarousel = () => {
 // --- project cards --------------------------------------------------------
 
 // Hover (or, on touch screens, scrolling into view) plays a muted demo loop over the still.
+// React never writes the `muted` attribute, and WebKit refuses play() before the first
+// click on a video without it, so it is set on the element directly. Videos warm up as
+// their card nears the viewport, so the first hover plays at once.
 const ProjectCard = ({ p }) => {
   const href = p.projectLink || p.githubLink;
   const Wrap = href ? 'a' : 'div';
   const vid = useRef(null);
   const box = useRef(null);
+  const want = useRef(false);
   const [playing, setPlaying] = useState(false);
 
   const play = () => {
+    want.current = true;
     const v = vid.current;
     if (!v) return;
-    v.play().then(() => setPlaying(true)).catch(() => {});
+    v.muted = true;
+    const p = v.play();
+    if (p) p.catch(() => {});
   };
   const stop = () => {
+    want.current = false;
+    setPlaying(false);
     const v = vid.current;
     if (!v) return;
     v.pause();
     v.currentTime = 0;
-    setPlaying(false);
   };
 
   useEffect(() => {
-    if (!p.video || window.matchMedia('(hover: hover)').matches) return;
-    const io = new IntersectionObserver(([e]) => (e.intersectionRatio > 0.6 ? play() : stop()), { threshold: [0, 0.6] });
+    const v = vid.current;
+    if (!v) return undefined;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute('muted', '');
+    v.setAttribute('playsinline', '');
+    const onPlaying = () => { if (want.current) setPlaying(true); else v.pause(); };
+    const retry = () => { if (want.current && v.paused) play(); };
+    v.addEventListener('playing', onPlaying);
+    v.addEventListener('canplay', retry);
+    window.addEventListener('pointerdown', retry);
+    window.addEventListener('keydown', retry);
+
+    const touch = !window.matchMedia('(hover: hover)').matches;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && v.preload !== 'auto') { v.preload = 'auto'; v.load(); }
+      if (touch) (e.intersectionRatio > 0.6 ? play : stop)();
+    }, { rootMargin: '400px 0px', threshold: [0, 0.6] });
     io.observe(box.current);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      v.removeEventListener('playing', onPlaying);
+      v.removeEventListener('canplay', retry);
+      window.removeEventListener('pointerdown', retry);
+      window.removeEventListener('keydown', retry);
+    };
   }, [p.video]);
 
   return (
@@ -166,7 +196,7 @@ const ProjectCard = ({ p }) => {
               muted
               loop
               playsInline
-              preload="none"
+              preload="metadata"
               aria-hidden="true"
               className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-300 ${playing ? 'opacity-100' : 'opacity-0'}`}
             />
