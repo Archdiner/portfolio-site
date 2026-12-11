@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Mail, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import projectsData from './data/projects.json';
 import repoMeta from './data/repo-meta.json';
@@ -124,17 +124,56 @@ const ReadingCarousel = () => {
 
 // --- project cards --------------------------------------------------------
 
+// Hover (or, on touch screens, scrolling into view) plays a muted demo loop over the still.
 const ProjectCard = ({ p }) => {
   const href = p.projectLink || p.githubLink;
   const Wrap = href ? 'a' : 'div';
+  const vid = useRef(null);
+  const box = useRef(null);
+  const [playing, setPlaying] = useState(false);
+
+  const play = () => {
+    const v = vid.current;
+    if (!v) return;
+    v.play().then(() => setPlaying(true)).catch(() => {});
+  };
+  const stop = () => {
+    const v = vid.current;
+    if (!v) return;
+    v.pause();
+    v.currentTime = 0;
+    setPlaying(false);
+  };
+
+  useEffect(() => {
+    if (!p.video || window.matchMedia('(hover: hover)').matches) return;
+    const io = new IntersectionObserver(([e]) => (e.intersectionRatio > 0.6 ? play() : stop()), { threshold: [0, 0.6] });
+    io.observe(box.current);
+    return () => io.disconnect();
+  }, [p.video]);
+
   return (
     <Wrap
       {...(href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {})}
       className="group block"
+      onMouseEnter={p.video ? play : undefined}
+      onMouseLeave={p.video ? stop : undefined}
     >
       {p.image && (
-        <div className="aspect-[16/10] overflow-hidden bg-faint border border-line">
+        <div ref={box} className="relative aspect-[16/10] overflow-hidden bg-faint border border-line">
           <img src={p.image} alt={p.title} style={p.imagePos ? { objectPosition: p.imagePos } : undefined} className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" />
+          {p.video && (
+            <video
+              ref={vid}
+              src={p.video}
+              muted
+              loop
+              playsInline
+              preload="none"
+              aria-hidden="true"
+              className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-300 ${playing ? 'opacity-100' : 'opacity-0'}`}
+            />
+          )}
         </div>
       )}
       <div className={`${p.image ? 'mt-3' : ''} flex items-baseline justify-between gap-2`}>

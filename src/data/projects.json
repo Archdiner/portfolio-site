@@ -9,7 +9,8 @@
     ],
     "image": "/shots/noss.jpg",
     "projectLink": "https://getnoss.com",
-    "githubLink": null
+    "githubLink": null,
+    "video": "/demos/noss.mp4"
   },
   {
     "repo": "runbarge",
@@ -23,7 +24,8 @@
     ],
     "image": "/shots/barge.jpg",
     "projectLink": "https://runbarge.com",
-    "githubLink": "https://github.com/Archdiner/runbarge"
+    "githubLink": "https://github.com/Archdiner/runbarge",
+    "video": "/demos/barge.mp4"
   },
   {
     "repo": null,
@@ -37,7 +39,8 @@
     ],
     "image": "/shots/zybit.jpg",
     "projectLink": "https://getzybit.com",
-    "githubLink": null
+    "githubLink": null,
+    "video": "/demos/zybit.mp4"
   },
   {
     "repo": "counterbench-v2",
@@ -51,7 +54,8 @@
     ],
     "image": "/shots/counterbench.jpg",
     "projectLink": "https://counterbench.vercel.app",
-    "githubLink": "https://github.com/Archdiner/counterbench-v2"
+    "githubLink": "https://github.com/Archdiner/counterbench-v2",
+    "video": "/demos/counterbench.mp4"
   },
   {
     "repo": "25live-mcp",
@@ -64,7 +68,8 @@
     ],
     "image": "/shots/cu25.jpg",
     "projectLink": null,
-    "githubLink": "https://github.com/Archdiner/25live-mcp"
+    "githubLink": "https://github.com/Archdiner/25live-mcp",
+    "video": "/demos/cu25.mp4"
   },
   {
     "repo": "reckon-review",
@@ -78,6 +83,7 @@
     ],
     "image": "/shots/reckon.jpg",
     "projectLink": "https://www.reckonreview.dev",
-    "githubLink": "https://github.com/Archdiner/reckon-review"
+    "githubLink": "https://github.com/Archdiner/reckon-review",
+    "video": "/demos/reckon.mp4"
   }
 ]
