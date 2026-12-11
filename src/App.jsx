@@ -121,88 +121,118 @@ const ReadingCarousel = () => {
 
 // --- project cards --------------------------------------------------------
 
-// Hover (or, on touch screens, scrolling into view) plays a muted demo loop over the still.
-// The video stays rendered under the still (WebKit pauses muted video it thinks is hidden,
-// so it must never sit at opacity 0); the still fades out once frames are moving.
-// React never writes the `muted` attribute, and WebKit refuses play() before the first
-// click on a video without it, so it is set on the element directly. Videos warm up as
-// their card nears the viewport, so the first hover plays at once.
+// Hover (or, on touch screens, scrolling into view) plays a demo over the still.
+// Some browsers refuse to start any video, muted or not, until the visitor has clicked
+// (Safari's "Never Auto-Play", Low Power Mode, Firefox's "Block Audio and Video").
+// Animated images are exempt, so one tiny probe on load decides: video where the
+// browser allows it, animated WebP where it does not. A refused play() also falls back.
+let autoplayProbe;
+const canAutoplay = () => {
+  autoplayProbe ||= new Promise((resolve) => {
+    const v = document.createElement('video');
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute('muted', '');
+    v.setAttribute('playsinline', '');
+    v.src = '/demos/cu25.mp4';
+    const t = setTimeout(() => resolve(true), 3000);
+    const p = v.play();
+    if (!p) { clearTimeout(t); resolve(false); return; }
+    p.then(() => { clearTimeout(t); v.pause(); resolve(true); })
+      .catch(() => { clearTimeout(t); resolve(false); });
+  });
+  return autoplayProbe;
+};
+
 const ProjectCard = ({ p }) => {
   const href = p.projectLink || p.githubLink;
   const Wrap = href ? 'a' : 'div';
   const vid = useRef(null);
   const box = useRef(null);
   const want = useRef(false);
-  const [playing, setPlaying] = useState(false);
+  const [mode, setMode] = useState(null); // null until probed, then 'video' or 'anim'
+  const [near, setNear] = useState(false);
+  const [active, setActive] = useState(false); // demo frames are showing
+  const [round, setRound] = useState(0); // remounts the animated image so it starts over
+  const demo = Boolean(p.video);
 
-  const play = () => {
+  useEffect(() => {
+    if (!demo) return;
+    let live = true;
+    canAutoplay().then((ok) => live && setMode(ok ? 'video' : 'anim'));
+    return () => { live = false; };
+  }, [demo]);
+
+  const start = () => {
     want.current = true;
+    if (mode === 'anim') { setRound((r) => r + 1); setActive(true); return; }
     const v = vid.current;
     if (!v) return;
     v.muted = true;
-    const p = v.play();
-    if (p) p.catch(() => {});
+    const pr = v.play();
+    if (pr) pr.catch(() => { if (want.current) { setMode('anim'); setRound((r) => r + 1); setActive(true); } });
   };
-  const stop = () => {
+  const end = () => {
     want.current = false;
-    setPlaying(false);
+    setActive(false);
     const v = vid.current;
-    if (!v) return;
-    v.pause();
-    v.currentTime = 0;
+    if (v) { v.pause(); v.currentTime = 0; }
   };
 
+  // video: reveal only once time is moving
   useEffect(() => {
     const v = vid.current;
-    if (!v) return undefined;
+    if (mode !== 'video' || !v) return undefined;
     v.muted = true;
     v.defaultMuted = true;
     v.setAttribute('muted', '');
     v.setAttribute('playsinline', '');
-    const onPlaying = () => { if (!want.current) v.pause(); else if (v.currentTime > 0.05) setPlaying(true); };
-    const retry = () => { if (want.current && v.paused) play(); };
-    v.addEventListener('timeupdate', onPlaying);
-    v.addEventListener('canplay', retry);
-    window.addEventListener('pointerdown', retry);
-    window.addEventListener('keydown', retry);
+    const tick = () => { if (!want.current) v.pause(); else if (v.currentTime > 0.05) setActive(true); };
+    v.addEventListener('timeupdate', tick);
+    return () => v.removeEventListener('timeupdate', tick);
+  }, [mode]);
 
+  // load the demo as the card nears the viewport; touch screens play it in view
+  useEffect(() => {
+    if (!demo || !box.current) return undefined;
     const touch = !window.matchMedia('(hover: hover)').matches;
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && v.preload !== 'auto') { v.preload = 'auto'; v.load(); }
-      if (touch) (e.intersectionRatio > 0.6 ? play : stop)();
+      if (e.isIntersecting) setNear(true);
+      if (touch) (e.intersectionRatio > 0.6 ? start : end)();
     }, { rootMargin: '400px 0px', threshold: [0, 0.6] });
     io.observe(box.current);
-    return () => {
-      io.disconnect();
-      v.removeEventListener('timeupdate', onPlaying);
-      v.removeEventListener('canplay', retry);
-      window.removeEventListener('pointerdown', retry);
-      window.removeEventListener('keydown', retry);
-    };
-  }, [p.video]);
+    return () => io.disconnect();
+  });
+
+  const anim = p.video ? p.video.replace(/\.mp4$/, '.webp') : null;
 
   return (
     <Wrap
       {...(href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {})}
       className="group block"
-      onMouseEnter={p.video ? play : undefined}
-      onMouseLeave={p.video ? stop : undefined}
+      onMouseEnter={demo ? start : undefined}
+      onMouseLeave={demo ? end : undefined}
     >
       {p.image && (
         <div ref={box} className="relative aspect-[16/10] overflow-hidden bg-faint border border-line">
-          {p.video && (
+          {demo && mode === 'video' && (
             <video
               ref={vid}
               src={p.video}
               muted
               loop
               playsInline
-              preload="metadata"
+              preload={near ? 'auto' : 'metadata'}
               aria-hidden="true"
               className="absolute inset-0 w-full h-full object-cover object-top"
             />
           )}
-          <img src={p.image} alt={p.title} style={p.imagePos ? { objectPosition: p.imagePos } : undefined} className={`relative w-full h-full object-cover object-top group-hover:scale-[1.03] transition-[opacity,transform] duration-500 ${playing ? 'opacity-0' : 'opacity-100'}`} />
+          {demo && mode === 'anim' && near && (
+            <img key={round} data-anim src={anim} alt="" aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover object-top" />
+          )}
+          <img src={p.image} alt={p.title} style={p.imagePos ? { objectPosition: p.imagePos } : undefined}
+            className={`relative w-full h-full object-cover object-top group-hover:scale-[1.03] transition-[opacity,transform] duration-500 ${active ? 'opacity-0' : 'opacity-100'}`} />
         </div>
       )}
       <div className={`${p.image ? 'mt-3' : ''} flex items-baseline justify-between gap-2`}>
