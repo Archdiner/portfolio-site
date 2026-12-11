@@ -165,16 +165,17 @@ const ProjectCard = ({ p }) => {
 
   const start = () => {
     want.current = true;
-    if (mode === 'anim') { setRound((r) => r + 1); setActive(true); return; }
+    if (mode === 'anim') { setRound((r) => r + 1); return; }
     const v = vid.current;
     if (!v) return;
     v.muted = true;
     const pr = v.play();
-    if (pr) pr.catch(() => { if (want.current) { setMode('anim'); setRound((r) => r + 1); setActive(true); } });
+    if (pr) pr.catch(() => { if (want.current) { setMode('anim'); setRound((r) => r + 1); } });
   };
   const end = () => {
     want.current = false;
     setActive(false);
+    setRound(0);
     const v = vid.current;
     if (v) { v.pause(); v.currentTime = 0; }
   };
@@ -206,6 +207,11 @@ const ProjectCard = ({ p }) => {
 
   const anim = p.video ? p.video.replace(/\.mp4$/, '.webp') : null;
 
+  // warm the animated image into the cache without decoding it on the page
+  useEffect(() => {
+    if (mode === 'anim' && near && anim) new Image().src = anim;
+  }, [mode, near, anim]);
+
   return (
     <Wrap
       {...(href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {})}
@@ -227,8 +233,9 @@ const ProjectCard = ({ p }) => {
               className="absolute inset-0 w-full h-full object-cover object-top"
             />
           )}
-          {demo && mode === 'anim' && near && (
-            <img key={round} data-anim src={anim} alt="" aria-hidden="true"
+          {demo && mode === 'anim' && round > 0 && (
+            <img key={round} data-anim src={anim} alt="" aria-hidden="true" decoding="async"
+              onLoad={() => { if (want.current) setActive(true); }}
               className="absolute inset-0 w-full h-full object-cover object-top" />
           )}
           <img src={p.image} alt={p.title} style={p.imagePos ? { objectPosition: p.imagePos } : undefined}
