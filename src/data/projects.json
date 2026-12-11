@@ -12,6 +12,20 @@
     "githubLink": null
   },
   {
+    "repo": "runbarge",
+    "title": "Barge",
+    "status": "Live on PyPI",
+    "blurb": "Lets your coding agent rent a cheap GPU under a price limit you set.",
+    "stack": [
+      "Python",
+      "Akash",
+      "MCP"
+    ],
+    "image": "/shots/barge.jpg",
+    "projectLink": "https://runbarge.com",
+    "githubLink": "https://github.com/Archdiner/runbarge"
+  },
+  {
     "repo": null,
     "title": "Zybit",
     "status": "Live in 3 practices",
@@ -26,17 +40,18 @@
     "githubLink": null
   },
   {
-    "repo": "krillbench",
-    "title": "KrillBench",
-    "status": "Early results",
-    "blurb": "How well 11 AI models play the word game Krillion.",
+    "repo": "counterbench-v2",
+    "title": "CounterBench",
+    "status": "v2",
+    "blurb": "Can a voice agent keep a live order right? 221 spoken tasks, 10 systems, no LLM judge.",
     "stack": [
-      "Python"
+      "Python",
+      "Audio",
+      "Evals"
     ],
-    "image": "/shots/krillbench.jpg",
-    "projectLink": null,
-    "githubLink": "https://github.com/Archdiner/krillbench",
-    "imagePos": "center 62%"
+    "image": "/shots/counterbench.jpg",
+    "projectLink": "https://counterbench.vercel.app",
+    "githubLink": "https://github.com/Archdiner/counterbench-v2"
   },
   {
     "repo": "25live-mcp",
@@ -64,19 +79,5 @@
     "image": "/shots/reckon.jpg",
     "projectLink": "https://www.reckonreview.dev",
     "githubLink": "https://github.com/Archdiner/reckon-review"
-  },
-  {
-    "repo": "commitment-parties",
-    "title": "CommitMint",
-    "status": "Waitlist",
-    "blurb": "Put money on your goals and split the pot with whoever hits theirs.",
-    "stack": [
-      "Solana",
-      "Anchor",
-      "Next.js"
-    ],
-    "image": "/commitmint-screenshot.png",
-    "projectLink": "https://commitmint.app",
-    "githubLink": "https://github.com/Archdiner/commitment-parties"
   }
 ]
