@@ -122,6 +122,8 @@ const ReadingCarousel = () => {
 // --- project cards --------------------------------------------------------
 
 // Hover (or, on touch screens, scrolling into view) plays a muted demo loop over the still.
+// The video stays rendered under the still (WebKit pauses muted video it thinks is hidden,
+// so it must never sit at opacity 0); the still fades out once frames are moving.
 // React never writes the `muted` attribute, and WebKit refuses play() before the first
 // click on a video without it, so it is set on the element directly. Videos warm up as
 // their card nears the viewport, so the first hover plays at once.
@@ -157,9 +159,9 @@ const ProjectCard = ({ p }) => {
     v.defaultMuted = true;
     v.setAttribute('muted', '');
     v.setAttribute('playsinline', '');
-    const onPlaying = () => { if (want.current) setPlaying(true); else v.pause(); };
+    const onPlaying = () => { if (!want.current) v.pause(); else if (v.currentTime > 0.05) setPlaying(true); };
     const retry = () => { if (want.current && v.paused) play(); };
-    v.addEventListener('playing', onPlaying);
+    v.addEventListener('timeupdate', onPlaying);
     v.addEventListener('canplay', retry);
     window.addEventListener('pointerdown', retry);
     window.addEventListener('keydown', retry);
@@ -172,7 +174,7 @@ const ProjectCard = ({ p }) => {
     io.observe(box.current);
     return () => {
       io.disconnect();
-      v.removeEventListener('playing', onPlaying);
+      v.removeEventListener('timeupdate', onPlaying);
       v.removeEventListener('canplay', retry);
       window.removeEventListener('pointerdown', retry);
       window.removeEventListener('keydown', retry);
@@ -188,7 +190,6 @@ const ProjectCard = ({ p }) => {
     >
       {p.image && (
         <div ref={box} className="relative aspect-[16/10] overflow-hidden bg-faint border border-line">
-          <img src={p.image} alt={p.title} style={p.imagePos ? { objectPosition: p.imagePos } : undefined} className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" />
           {p.video && (
             <video
               ref={vid}
@@ -198,9 +199,10 @@ const ProjectCard = ({ p }) => {
               playsInline
               preload="metadata"
               aria-hidden="true"
-              className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-300 ${playing ? 'opacity-100' : 'opacity-0'}`}
+              className="absolute inset-0 w-full h-full object-cover object-top"
             />
           )}
+          <img src={p.image} alt={p.title} style={p.imagePos ? { objectPosition: p.imagePos } : undefined} className={`relative w-full h-full object-cover object-top group-hover:scale-[1.03] transition-[opacity,transform] duration-500 ${playing ? 'opacity-0' : 'opacity-100'}`} />
         </div>
       )}
       <div className={`${p.image ? 'mt-3' : ''} flex items-baseline justify-between gap-2`}>
