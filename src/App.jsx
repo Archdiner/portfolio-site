@@ -302,6 +302,15 @@ const App = () => (
       {/* Work */}
       <section className="py-10">
         <SectionHead title="Selected work" id="work" />
+        <a href="/writing/ears-not-weights/" className="group block mb-8">
+          <img src="/writing/ears-not-weights-banner.svg" alt="" width="1120" height="160"
+            className="w-full h-16 object-cover rounded-lg" />
+          <div className="mt-3 flex items-baseline justify-between gap-2">
+            <h3 className="font-display font-semibold text-lg leading-tight group-hover:text-blood transition-colors">Ears, Not Weights</h3>
+            <span className="font-mono text-[11px] text-muted shrink-0">Dec 2026</span>
+          </div>
+          <p className="mt-1.5 text-[14px] leading-snug text-ink/75">Where a 2B speech model breaks on Arabic, Urdu, and code-switched tool calling.</p>
+        </a>
         <a href="/writing/what-do-sounds-say/" className="group block mb-10">
           <img src="/writing/what-do-sounds-say/assets/kettle-spec.jpg" alt="" width="1120" height="160"
             className="w-full h-16 object-cover rounded-lg" />
