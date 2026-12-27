@@ -303,7 +303,7 @@ const App = () => (
       <section className="py-10">
         <SectionHead title="Selected work" id="work" />
         <a href="/writing/ears-not-weights/" className="group block mb-8">
-          <img src="/writing/ears-not-weights-banner.svg" alt="" width="1120" height="160"
+          <img src="/writing/ears-not-weights-spec.jpg" alt="" width="1120" height="160"
             className="w-full h-16 object-cover rounded-lg" />
           <div className="mt-3 flex items-baseline justify-between gap-2">
             <h3 className="font-display font-semibold text-lg leading-tight group-hover:text-blood transition-colors">Ears, Not Weights</h3>
