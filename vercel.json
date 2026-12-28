@@ -14,6 +14,21 @@
       "source": "/writing/what-a-kettle-knows/:path*",
       "destination": "/writing/what-do-sounds-say/:path*",
       "permanent": true
+    },
+    {
+      "source": "/writing/ears-not-weights",
+      "destination": "/writing/where-voice-systems-break/",
+      "permanent": true
+    },
+    {
+      "source": "/writing/ears-not-weights/",
+      "destination": "/writing/where-voice-systems-break/",
+      "permanent": true
+    },
+    {
+      "source": "/writing/ears-not-weights/:path*",
+      "destination": "/writing/where-voice-systems-break/:path*",
+      "permanent": true
     }
   ]
 }

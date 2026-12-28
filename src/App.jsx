@@ -302,14 +302,14 @@ const App = () => (
       {/* Work */}
       <section className="py-10">
         <SectionHead title="Selected work" id="work" />
-        <a href="/writing/ears-not-weights/" target="_blank" rel="noopener noreferrer" className="group block mb-8">
+        <a href="/writing/where-voice-systems-break/" target="_blank" rel="noopener noreferrer" className="group block mb-8">
           <img src="/writing/ears-not-weights-spec.jpg" alt="" width="1120" height="160"
             className="w-full h-16 object-cover rounded-lg" />
           <div className="mt-3 flex items-baseline justify-between gap-2">
-            <h3 className="font-display font-semibold text-lg leading-tight group-hover:text-blood transition-colors">Ears, Not Weights</h3>
+            <h3 className="font-display font-semibold text-lg leading-tight group-hover:text-blood transition-colors">Where Voice Systems Break Beyond English</h3>
             <span className="font-mono text-[11px] text-muted shrink-0">Dec 2026</span>
           </div>
-          <p className="mt-1.5 text-[14px] leading-snug text-ink/75">Where a 2B speech model breaks on Arabic, Urdu, and code-switched tool calling.</p>
+          <p className="mt-1.5 text-[14px] leading-snug text-ink/75">Testing a 2B speech model on Arabic, Urdu, and mixed-language tool calling -- and what it will take to make voice agents work globally.</p>
         </a>
         <a href="/writing/what-do-sounds-say/" target="_blank" rel="noopener noreferrer" className="group block mb-10">
           <img src="/writing/what-do-sounds-say/assets/kettle-spec.jpg" alt="" width="1120" height="160"
