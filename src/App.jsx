@@ -280,7 +280,7 @@ const App = () => (
           <a href="mailto:sar367@cornell.edu" className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-blood">
             <Mail size={15} /> <span className="link-ul">sar367@cornell.edu</span>
           </a>
-          <a href="/writing/" className="inline-flex items-center gap-1 text-[14px] text-ink/80 hover:text-blood transition-colors">
+          <a href="/writing/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[14px] text-ink/80 hover:text-blood transition-colors">
             <span className="link-ul">Writing</span>
           </a>
           {CONTACTS.map(({ label, href }) => (
@@ -302,7 +302,7 @@ const App = () => (
       {/* Work */}
       <section className="py-10">
         <SectionHead title="Selected work" id="work" />
-        <a href="/writing/ears-not-weights/" className="group block mb-8">
+        <a href="/writing/ears-not-weights/" target="_blank" rel="noopener noreferrer" className="group block mb-8">
           <img src="/writing/ears-not-weights-spec.jpg" alt="" width="1120" height="160"
             className="w-full h-16 object-cover rounded-lg" />
           <div className="mt-3 flex items-baseline justify-between gap-2">
@@ -311,7 +311,7 @@ const App = () => (
           </div>
           <p className="mt-1.5 text-[14px] leading-snug text-ink/75">Where a 2B speech model breaks on Arabic, Urdu, and code-switched tool calling.</p>
         </a>
-        <a href="/writing/what-do-sounds-say/" className="group block mb-10">
+        <a href="/writing/what-do-sounds-say/" target="_blank" rel="noopener noreferrer" className="group block mb-10">
           <img src="/writing/what-do-sounds-say/assets/kettle-spec.jpg" alt="" width="1120" height="160"
             className="w-full h-16 object-cover rounded-lg" />
           <div className="mt-3 flex items-baseline justify-between gap-2">
